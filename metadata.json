@@ -1,0 +1,6 @@
+{
+  "name": "سافراش | فروشگاه پوشاک فنی و استریت‌ویر",
+  "description": "فروشگاه تخصصی سافراش، کاپشن پافر، هودی سنگین و تیشرت استریت‌ویر با طراحی ادیتوریال و رنگ‌بندی سبز دلاری",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

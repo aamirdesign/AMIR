@@ -1,0 +1,4059 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>بوتیک نویان | فروشگاه تخصصی استریت‌ویر و پوشاک فنی</title>
+    <meta
+      name="description"
+      content="بوتیک نویان — کالکشن تخصصی سافراش و پافر، هودی سنگین، دورس، تیشرت نخ‌پنبه و شلوار کارگو با طراحی ادیتوریال و رنگ‌بندی سبز دلاری"
+    />
+    <meta property="og:title" content="بوتیک نویان | فروشگاه تخصصی استریت‌ویر و پوشاک فنی" />
+    <meta
+      property="og:description"
+      content="بوتیک نویان — کالکشن تخصصی سافراش و پافر، هودی سنگین، دورس، تیشرت نخ‌پنبه و شلوار کارگو"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <style>
+      /* ==========================================================================
+         1. TYPOGRAPHY & PERSIAN FONT FACES (Peyda & IRANSans + Safe Fallbacks)
+         ========================================================================== */
+      @font-face {
+        font-family: 'Peyda';
+        src: local('Peyda Bold'), local('Peyda-Bold'), local('PeydaWeb-Bold'), local('Peyda');
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'Peyda';
+        src: local('Peyda SemiBold'), local('Peyda-SemiBold'), local('PeydaWeb-SemiBold'), local('Peyda');
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'IRANSans';
+        src: local('IRANSansX'), local('IRANSans'), local('IRANSansWeb'), local('IRANSans-Regular');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'IRANSans';
+        src: local('IRANSansX Medium'), local('IRANSans Medium'), local('IRANSans-Medium');
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: 'IRANSans';
+        src: local('IRANSansX Bold'), local('IRANSans Bold'), local('IRANSans-Bold');
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      /* ==========================================================================
+         2. DOLLAR-GREEN DESIGN TOKENS
+         ========================================================================== */
+      :root {
+        --dg-950: #091c14;
+        --dg-900: #0f291e;
+        --dg-850: #143626;
+        --dg-800: #173b2b;
+        --dg-700: #1e4d37;
+        --dg-600: #2e6f50;
+        --dg-500: #3d6352;
+        --dg-400: #567d6b;
+        --dg-300: #85b89e;
+        --dg-200: #c7ddd2;
+        --dg-150: #dcebe3;
+        --dg-100: #e6f0eb;
+        --dg-50: #f4f9f6;
+        --dg-white: #fbfdfc;
+
+        --font-display: 'Peyda', 'IRANSans', 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+        --font-body: 'IRANSans', 'Peyda', 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+        --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+        --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        --container-max: 1380px;
+      }
+
+      /* ==========================================================================
+         3. RESET & BASE STYLES
+         ========================================================================== */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--dg-900);
+        color: var(--dg-900);
+        font-family: var(--font-body);
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        min-height: 100vh;
+        background-color: var(--dg-50);
+        color: var(--dg-900);
+        font-family: var(--font-body);
+        font-size: 15px;
+        line-height: 1.65;
+        overflow-x: clip;
+      }
+
+      button,
+      input,
+      select {
+        font-family: inherit;
+        color: inherit;
+      }
+
+      button {
+        cursor: pointer;
+        background: none;
+        border: none;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--dg-300);
+        outline-offset: 2px;
+      }
+
+      .tabular {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .container {
+        width: 100%;
+        max-width: var(--container-max);
+        margin-inline: auto;
+        padding-inline: 16px;
+      }
+
+      @media (min-width: 640px) {
+        .container {
+          padding-inline: 24px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .container {
+          padding-inline: 40px;
+        }
+      }
+
+      /* ==========================================================================
+         4. TOP NAVIGATION BAR (Refined Boutique Header)
+         ========================================================================== */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 45;
+        background-color: rgba(15, 41, 30, 0.94);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(133, 184, 158, 0.2);
+        color: var(--dg-50);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        height: 62px;
+      }
+
+      .brand-mark {
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: var(--dg-50);
+        white-space: nowrap;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      @media (min-width: 640px) {
+        .header-inner {
+          gap: 24px;
+          height: 72px;
+        }
+
+        .brand-mark {
+          font-size: 1.45rem;
+        }
+      }
+
+      .main-nav {
+        display: none;
+        align-items: center;
+        gap: 24px;
+      }
+
+      @media (min-width: 1024px) {
+        .main-nav {
+          display: flex;
+        }
+      }
+
+      .nav-link {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--dg-200);
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding-block: 8px;
+        position: relative;
+        transition: color 160ms var(--ease-out-expo);
+      }
+
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        left: 0;
+        bottom: 2px;
+        height: 1.5px;
+        background-color: var(--dg-300);
+        transform: scaleX(0);
+        transform-origin: right center;
+        transition: transform 180ms var(--ease-out-expo);
+      }
+
+      .nav-link:hover,
+      .nav-link.is-active {
+        color: var(--dg-50);
+      }
+
+      .nav-link:hover::after,
+      .nav-link.is-active::after {
+        transform: scaleX(1);
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .icon-action-btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        border: 1px solid rgba(133, 184, 158, 0.28);
+        background-color: rgba(20, 54, 38, 0.45);
+        color: var(--dg-100);
+        flex-shrink: 0;
+        transition: background-color 160ms var(--ease-out-expo), border-color 160ms var(--ease-out-expo);
+      }
+
+      .icon-action-btn:hover,
+      .icon-action-btn.is-active {
+        background-color: var(--dg-700);
+        border-color: var(--dg-300);
+      }
+
+      .cart-trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 34px;
+        padding-inline: 10px;
+        border-radius: 8px;
+        background-color: var(--dg-150);
+        color: var(--dg-900);
+        font-family: var(--font-display);
+        font-size: 0.78rem;
+        font-weight: 700;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 160ms var(--ease-out-expo), transform 160ms var(--ease-out-expo);
+      }
+
+      .cart-trigger:hover {
+        background-color: var(--dg-50);
+        transform: translateY(-1px);
+      }
+
+      .cart-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 18px;
+        height: 18px;
+        padding-inline: 4px;
+        border-radius: 4px;
+        background-color: var(--dg-900);
+        color: var(--dg-50);
+        font-size: 0.7rem;
+        font-weight: 700;
+      }
+
+      @media (min-width: 640px) {
+        .header-actions {
+          gap: 10px;
+        }
+
+        .icon-action-btn {
+          width: 40px;
+          height: 40px;
+        }
+
+        .cart-trigger {
+          gap: 10px;
+          height: 40px;
+          padding-inline: 16px;
+          font-size: 0.85rem;
+        }
+
+        .cart-count {
+          min-width: 22px;
+          height: 22px;
+          padding-inline: 6px;
+          font-size: 0.75rem;
+        }
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      @media (min-width: 1024px) {
+        .mobile-menu-btn {
+          display: none;
+        }
+      }
+
+      .mobile-nav-drawer {
+        display: none;
+        flex-direction: column;
+        gap: 4px;
+        padding: 12px 20px 18px;
+        background-color: var(--dg-950);
+        border-bottom: 1px solid rgba(133, 184, 158, 0.2);
+      }
+
+      .mobile-nav-drawer.is-open {
+        display: flex;
+      }
+
+      @media (min-width: 1024px) {
+        .mobile-nav-drawer {
+          display: none !important;
+        }
+      }
+
+      .mobile-nav-link {
+        padding: 10px 12px;
+        font-size: 0.92rem;
+        color: var(--dg-150);
+        border-bottom: 1px solid rgba(133, 184, 158, 0.1);
+      }
+
+      /* ==========================================================================
+         5. SECTION 1: TOP HERO SHOWCASE
+         ========================================================================== */
+      .hero-section {
+        background:
+          radial-gradient(circle at 38% 35%, rgba(46, 111, 80, 0.42) 0%, rgba(15, 41, 30, 0) 56%),
+          linear-gradient(160deg, var(--dg-900) 0%, var(--dg-850) 52%, var(--dg-950) 100%);
+        color: var(--dg-50);
+        padding-top: 32px;
+        padding-bottom: 52px;
+        border-bottom: 1px solid rgba(133, 184, 158, 0.18);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-grid-bg {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to left, rgba(133, 184, 158, 0.05) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(133, 184, 158, 0.05) 1px, transparent 1px);
+        background-size: 72px 72px;
+        pointer-events: none;
+      }
+
+      .hero-layout {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+        align-items: stretch;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-layout {
+          grid-template-columns: 0.95fr 1.25fr;
+          gap: 36px;
+          align-items: center;
+        }
+      }
+
+      .hero-editorial {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 24px;
+        padding-block: 8px;
+      }
+
+      .hero-kicker {
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--dg-300);
+        letter-spacing: 0.01em;
+      }
+
+      .hero-title {
+        font-family: var(--font-display);
+        font-size: clamp(2.1rem, 3.8vw, 3.5rem);
+        font-weight: 700;
+        line-height: 1.15;
+        color: var(--dg-50);
+        text-wrap: balance;
+        margin-top: 8px;
+      }
+
+      .hero-subtitle {
+        font-size: 0.95rem;
+        color: var(--dg-200);
+        max-width: 42ch;
+        margin-top: 12px;
+        line-height: 1.78;
+      }
+
+      .hero-cta-links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding-top: 8px;
+      }
+
+      .hero-browse-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        height: 42px;
+        padding-inline: 10px;
+        border-radius: 10px;
+        background-color: var(--dg-50);
+        color: var(--dg-900);
+        font-family: var(--font-display);
+        font-size: 0.8rem;
+        font-weight: 700;
+        white-space: nowrap;
+        transition: background-color 160ms var(--ease-out-expo), transform 160ms var(--ease-out-expo);
+      }
+
+      .hero-browse-btn:hover {
+        background-color: var(--dg-150);
+        transform: translateY(-1px);
+      }
+
+      .hero-ghost-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 42px;
+        padding-inline: 10px;
+        border-radius: 10px;
+        border: 1px solid rgba(133, 184, 158, 0.35);
+        color: var(--dg-150);
+        font-size: 0.8rem;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: border-color 160ms var(--ease-out-expo), background-color 160ms var(--ease-out-expo);
+      }
+
+      .hero-ghost-link:hover {
+        border-color: var(--dg-300);
+        background-color: rgba(30, 77, 55, 0.45);
+      }
+
+      @media (min-width: 640px) {
+        .hero-cta-links {
+          display: flex;
+          flex-wrap: nowrap;
+          width: auto;
+          gap: 14px;
+        }
+
+        .hero-browse-btn {
+          width: auto;
+          height: 46px;
+          padding-inline: 22px;
+          font-size: 0.92rem;
+          gap: 10px;
+        }
+
+        .hero-ghost-link {
+          width: auto;
+          height: 46px;
+          padding-inline: 18px;
+          font-size: 0.88rem;
+        }
+      }
+
+      .control-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .control-label {
+        font-size: 0.8125rem;
+        color: var(--dg-300);
+        white-space: nowrap;
+      }
+
+      .size-selector {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .size-btn {
+        min-width: 40px;
+        height: 36px;
+        padding-inline: 10px;
+        border: 1px solid rgba(133, 184, 158, 0.3);
+        color: var(--dg-150);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        transition: background-color 150ms var(--ease-out-expo), border-color 150ms var(--ease-out-expo), color 150ms var(--ease-out-expo);
+      }
+
+      .size-btn:hover {
+        border-color: var(--dg-300);
+        background-color: rgba(46, 111, 80, 0.35);
+      }
+
+      .size-btn.is-selected {
+        background-color: var(--dg-150);
+        border-color: var(--dg-150);
+        color: var(--dg-900);
+      }
+
+      .swatch-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .swatch-btn {
+        width: 24px;
+        height: 24px;
+        border-radius: 999px;
+        border: 2px solid transparent;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+        transition: transform 150ms var(--ease-out-expo), border-color 150ms var(--ease-out-expo);
+      }
+
+      .swatch-btn:hover {
+        transform: scale(1.1);
+      }
+
+      .swatch-btn.is-selected {
+        border-color: var(--dg-50);
+        transform: scale(1.12);
+      }
+
+      /* Bestsellers Compact 3-Up Rounded Slider */
+      .bestsellers-slider {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 540px;
+        justify-self: center;
+        background-color: rgba(15, 41, 30, 0.88);
+        border: 1px solid rgba(133, 184, 158, 0.28);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.3);
+      }
+
+      @media (min-width: 1024px) {
+        .bestsellers-slider {
+          justify-self: end;
+        }
+      }
+
+      .slider-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 14px;
+        background-color: rgba(9, 28, 20, 0.75);
+        border-bottom: 1px solid rgba(133, 184, 158, 0.16);
+      }
+
+      .slider-label-wrap {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .slider-heading {
+        font-family: var(--font-display);
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--dg-50);
+      }
+
+      .slider-counter {
+        font-size: 0.74rem;
+        color: var(--dg-300);
+      }
+
+      .slider-nav-btns {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .slider-arrow-btn {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(133, 184, 158, 0.32);
+        background-color: rgba(23, 59, 43, 0.78);
+        color: var(--dg-50);
+        transition: background-color 150ms var(--ease-out-expo), border-color 150ms var(--ease-out-expo), transform 150ms var(--ease-out-expo);
+      }
+
+      .slider-arrow-btn:hover {
+        background-color: var(--dg-600);
+        border-color: var(--dg-300);
+        transform: translateY(-1px);
+      }
+
+      .slider-stage {
+        display: grid;
+        grid-template-columns: 0.74fr 1.32fr 0.74fr;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 12px 10px;
+        background: radial-gradient(circle at center, rgba(30, 77, 55, 0.35) 0%, rgba(9, 28, 20, 0.98) 78%);
+      }
+
+      @media (min-width: 640px) {
+        .slider-stage {
+          gap: 10px;
+          padding: 14px 14px 12px;
+        }
+      }
+
+      .slider-slide-card {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        background-color: var(--dg-900);
+        border: 1px solid rgba(133, 184, 158, 0.16);
+        cursor: pointer;
+        padding: 0;
+        transition:
+          opacity 260ms var(--ease-out-expo),
+          transform 260ms var(--ease-out-expo),
+          filter 260ms var(--ease-out-expo),
+          border-color 260ms var(--ease-out-expo),
+          box-shadow 260ms var(--ease-out-expo);
+      }
+
+      .slider-slide-card.is-side {
+        height: 122px;
+        opacity: 0.38;
+        transform: scale(0.92);
+        filter: saturate(0.55) brightness(0.75);
+      }
+
+      .slider-slide-card.is-side:hover {
+        opacity: 0.62;
+        transform: scale(0.96);
+      }
+
+      .slider-slide-card.is-center {
+        height: 158px;
+        opacity: 1;
+        transform: scale(1);
+        filter: none;
+        border-color: rgba(133, 184, 158, 0.72);
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+        z-index: 2;
+        animation: sliderCenterFocus 260ms var(--ease-out-expo);
+      }
+
+      @media (min-width: 640px) {
+        .slider-slide-card.is-side {
+          height: 148px;
+        }
+
+        .slider-slide-card.is-center {
+          height: 190px;
+        }
+      }
+
+      @keyframes sliderCenterFocus {
+        0% {
+          opacity: 0.65;
+          transform: scale(0.93);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .slider-slide-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 22%;
+        display: block;
+      }
+
+      .slider-slide-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(9, 28, 20, 0.02) 48%, rgba(9, 28, 20, 0.68) 100%);
+        pointer-events: none;
+      }
+
+      .slider-slide-card.is-side .slider-slide-scrim {
+        background: rgba(9, 28, 20, 0.36);
+      }
+
+      .slider-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 11px 14px;
+        background-color: rgba(15, 41, 30, 0.96);
+        border-top: 1px solid rgba(133, 184, 158, 0.16);
+        flex-wrap: wrap;
+      }
+
+      .slider-item-meta {
+        font-size: 0.72rem;
+        color: var(--dg-300);
+      }
+
+      .slider-item-title {
+        font-family: var(--font-display);
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: var(--dg-50);
+        margin-top: 1px;
+      }
+
+      .slider-item-price {
+        font-family: var(--font-display);
+        font-size: 0.86rem;
+        font-weight: 700;
+        color: var(--dg-150);
+        margin-top: 2px;
+      }
+
+      .slider-actions-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .slider-dots {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .slider-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background-color: rgba(133, 184, 158, 0.32);
+        transition: width 180ms var(--ease-out-expo), background-color 180ms var(--ease-out-expo);
+      }
+
+      .slider-dot.is-active {
+        width: 18px;
+        background-color: var(--dg-150);
+      }
+
+      .slider-quick-btn {
+        height: 32px;
+        padding-inline: 12px;
+        border-radius: 8px;
+        background-color: var(--dg-150);
+        color: var(--dg-900);
+        font-family: var(--font-display);
+        font-size: 0.78rem;
+        font-weight: 700;
+        white-space: nowrap;
+        transition: background-color 150ms var(--ease-out-expo);
+      }
+
+      .slider-quick-btn:hover {
+        background-color: var(--dg-50);
+      }
+
+      /* ==========================================================================
+         6. DEDICATED CATEGORY SHOWCASE BAND (دسته‌بندی مجزای محصولات)
+         ========================================================================== */
+      .categories-band {
+        background-color: var(--dg-100);
+        border-bottom: 1px solid var(--dg-200);
+        padding-block: 44px;
+      }
+
+      .categories-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 22px;
+        flex-wrap: wrap;
+      }
+
+      .categories-heading {
+        font-family: var(--font-display);
+        font-size: 1.55rem;
+        font-weight: 700;
+        color: var(--dg-900);
+      }
+
+      .categories-sub {
+        font-size: 0.85rem;
+        color: var(--dg-500);
+      }
+
+      .categories-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      @media (min-width: 768px) {
+        .categories-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      @media (min-width: 1120px) {
+        .categories-grid {
+          grid-template-columns: repeat(5, 1fr);
+          gap: 16px;
+        }
+      }
+
+      .cat-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--dg-white);
+        border: 1px solid var(--dg-200);
+        text-align: right;
+        overflow: hidden;
+        transition: border-color 180ms var(--ease-out-expo), transform 180ms var(--ease-out-expo), box-shadow 180ms var(--ease-out-expo);
+      }
+
+      .cat-card:hover {
+        border-color: var(--dg-600);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(15, 41, 30, 0.08);
+      }
+
+      .cat-card.is-selected {
+        border-color: var(--dg-900);
+        box-shadow: 0 0 0 1px var(--dg-900);
+      }
+
+      .cat-card-media {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        background-color: var(--dg-900);
+        overflow: hidden;
+      }
+
+      .cat-card-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 280ms var(--ease-out-expo);
+      }
+
+      .cat-card:hover .cat-card-media img {
+        transform: scale(1.05);
+      }
+
+      .cat-card-body {
+        padding: 12px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .cat-card-name {
+        font-family: var(--font-display);
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: var(--dg-900);
+      }
+
+      .cat-card-spec {
+        font-size: 0.74rem;
+        color: var(--dg-500);
+        margin-top: 2px;
+      }
+
+      .cat-card-count {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--dg-700);
+        background-color: var(--dg-150);
+        padding: 4px 8px;
+        white-space: nowrap;
+      }
+
+      /* ==========================================================================
+         7. SECTION 2: NEW COLLECTION & SEPARATED CATEGORY BLOCKS
+         ========================================================================== */
+      .collection-section {
+        padding-block: 56px 84px;
+        background-color: var(--dg-50);
+        color: var(--dg-900);
+      }
+
+      .section-top {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding-bottom: 22px;
+        border-bottom: 1px solid var(--dg-200);
+      }
+
+      @media (min-width: 768px) {
+        .section-top {
+          flex-direction: row;
+          align-items: flex-end;
+          justify-content: space-between;
+        }
+      }
+
+      .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(1.75rem, 3vw, 2.5rem);
+        font-weight: 700;
+        color: var(--dg-900);
+        line-height: 1.2;
+      }
+
+      .section-meta {
+        font-size: 0.825rem;
+        color: var(--dg-500);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* Filter & Live Search Toolbar */
+      .toolbar {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding-block: 22px;
+      }
+
+      @media (min-width: 1024px) {
+        .toolbar {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+
+      .category-tabs {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .cat-tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 40px;
+        padding-inline: 15px;
+        border: 1px solid var(--dg-200);
+        background-color: var(--dg-white);
+        color: var(--dg-700);
+        font-size: 0.85rem;
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 150ms var(--ease-out-expo), border-color 150ms var(--ease-out-expo), color 150ms var(--ease-out-expo);
+      }
+
+      .cat-tab:hover {
+        border-color: var(--dg-500);
+        color: var(--dg-900);
+      }
+
+      .cat-tab.is-active {
+        background-color: var(--dg-900);
+        border-color: var(--dg-900);
+        color: var(--dg-50);
+      }
+
+      .cat-tab-count {
+        font-size: 0.74rem;
+        opacity: 0.78;
+      }
+
+      .search-sort-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .search-box {
+        position: relative;
+        flex: 1 1 200px;
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      @media (min-width: 640px) {
+        .search-sort-wrap {
+          width: auto;
+        }
+
+        .search-box {
+          min-width: 240px;
+          max-width: 360px;
+        }
+      }
+
+      .search-input {
+        width: 100%;
+        height: 40px;
+        padding-inline: 38px 34px;
+        background-color: var(--dg-white);
+        border: 1px solid var(--dg-200);
+        color: var(--dg-900);
+        font-size: 0.86rem;
+        transition: border-color 160ms var(--ease-out-expo);
+      }
+
+      .search-input::placeholder {
+        color: var(--dg-400);
+      }
+
+      .search-input:focus {
+        outline: none;
+        border-color: var(--dg-700);
+      }
+
+      .search-icon {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--dg-500);
+        pointer-events: none;
+        display: inline-flex;
+      }
+
+      .search-clear {
+        position: absolute;
+        left: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 24px;
+        height: 24px;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        color: var(--dg-500);
+        font-size: 1rem;
+      }
+
+      .search-clear.is-visible {
+        display: inline-flex;
+      }
+
+      .sort-select {
+        height: 40px;
+        padding-inline: 14px;
+        background-color: var(--dg-white);
+        border: 1px solid var(--dg-200);
+        color: var(--dg-900);
+        font-size: 0.84rem;
+        font-weight: 500;
+      }
+
+      /* Modal & Product Typography Classes */
+      .spotlight-title {
+        font-family: var(--font-display);
+        font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+        font-weight: 700;
+        color: var(--dg-900);
+        margin-top: 6px;
+      }
+
+      .spotlight-desc {
+        font-size: 0.925rem;
+        color: var(--dg-700);
+        margin-top: 10px;
+        line-height: 1.75;
+      }
+
+      .spotlight-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .spotlight-price {
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--dg-900);
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 44px;
+        padding-inline: 22px;
+        background-color: var(--dg-900);
+        color: var(--dg-50);
+        font-family: var(--font-display);
+        font-size: 0.9rem;
+        font-weight: 700;
+        white-space: nowrap;
+        transition: background-color 160ms var(--ease-out-expo), transform 160ms var(--ease-out-expo);
+      }
+
+      .btn-primary:hover {
+        background-color: var(--dg-700);
+        transform: translateY(-1px);
+      }
+
+      /* Separated Category Block Wrapper */
+      .category-sections-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 48px;
+      }
+
+      .category-group-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 14px;
+        margin-bottom: 22px;
+        border-bottom: 1px solid var(--dg-200);
+      }
+
+      .category-group-title-wrap {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .category-group-title {
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--dg-900);
+      }
+
+      .category-group-meta {
+        font-size: 0.8rem;
+        color: var(--dg-500);
+      }
+
+      .category-group-link {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--dg-700);
+        border-bottom: 1px solid var(--dg-400);
+        padding-bottom: 2px;
+        white-space: nowrap;
+      }
+
+      .category-group-link:hover {
+        color: var(--dg-900);
+        border-color: var(--dg-900);
+      }
+
+      /* Multi-Column Product Grid */
+      .products-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      @media (min-width: 640px) {
+        .products-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .products-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .product-card {
+        display: flex;
+        flex-direction: column;
+        background-color: var(--dg-white);
+        border: 1px solid var(--dg-200);
+        transition: transform 180ms var(--ease-out-expo), border-color 180ms var(--ease-out-expo), box-shadow 180ms var(--ease-out-expo);
+      }
+
+      .product-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--dg-400);
+        box-shadow: 0 12px 24px rgba(15, 41, 30, 0.08);
+      }
+
+      .card-media {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        background-color: var(--dg-900);
+        border-bottom: 1px solid var(--dg-200);
+        cursor: pointer;
+        overflow: hidden;
+      }
+
+      .card-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 280ms var(--ease-out-expo), filter 220ms var(--ease-out-expo);
+      }
+
+      .product-card:hover .card-media img {
+        transform: scale(1.04);
+      }
+
+      .card-quick-view {
+        position: absolute;
+        bottom: 12px;
+        right: 12px;
+        z-index: 3;
+        padding: 6px 12px;
+        background-color: rgba(15, 41, 30, 0.88);
+        color: var(--dg-50);
+        font-size: 0.75rem;
+        font-weight: 600;
+        opacity: 0;
+        transform: translateY(4px);
+        transition: opacity 160ms var(--ease-out-expo), transform 160ms var(--ease-out-expo);
+      }
+
+      .product-card:hover .card-quick-view,
+      .card-media:focus-visible .card-quick-view {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .card-body {
+        padding: 18px 20px 20px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .card-meta-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .card-category {
+        font-size: 0.78rem;
+        color: var(--dg-500);
+        font-weight: 500;
+      }
+
+      .card-dots {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .card-dot {
+        width: 15px;
+        height: 15px;
+        border-radius: 999px;
+        border: 1.5px solid transparent;
+        box-shadow: inset 0 0 0 1px rgba(15, 41, 30, 0.25);
+        transition: transform 140ms var(--ease-out-expo), border-color 140ms var(--ease-out-expo);
+      }
+
+      .card-dot.is-active {
+        border-color: var(--dg-900);
+        transform: scale(1.18);
+      }
+
+      .card-title {
+        font-family: var(--font-display);
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: var(--dg-900);
+        line-height: 1.38;
+        margin-top: 6px;
+        cursor: pointer;
+      }
+
+      .card-sizes {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+
+      .mini-size {
+        min-width: 32px;
+        height: 28px;
+        padding-inline: 7px;
+        font-size: 0.74rem;
+        font-weight: 600;
+        border: 1px solid var(--dg-200);
+        background-color: var(--dg-50);
+        color: var(--dg-700);
+        transition: background-color 140ms, border-color 140ms, color 140ms;
+      }
+
+      .mini-size.is-active {
+        background-color: var(--dg-900);
+        border-color: var(--dg-900);
+        color: var(--dg-50);
+      }
+
+      .card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--dg-200);
+      }
+
+      .card-price {
+        font-family: var(--font-display);
+        font-size: 1.02rem;
+        font-weight: 700;
+        color: var(--dg-900);
+        white-space: nowrap;
+      }
+
+      .card-add-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 36px;
+        padding-inline: 14px;
+        background-color: var(--dg-900);
+        color: var(--dg-50);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: background-color 150ms var(--ease-out-expo);
+      }
+
+      .card-add-btn:hover {
+        background-color: var(--dg-700);
+      }
+
+      .empty-state {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 56px 24px;
+        background-color: var(--dg-100);
+        border: 1px solid var(--dg-200);
+        gap: 12px;
+      }
+
+      .empty-state.is-visible {
+        display: flex;
+      }
+
+      /* ==========================================================================
+         8. SECTION 3: EDITORIAL MANIFESTO BANNER
+         ========================================================================== */
+      .manifesto-section {
+        background:
+          radial-gradient(circle at 20% 20%, rgba(46, 111, 80, 0.35) 0%, transparent 50%),
+          linear-gradient(175deg, var(--dg-900) 0%, var(--dg-950) 100%);
+        color: var(--dg-50);
+        padding-block: 72px 60px;
+        border-top: 1px solid rgba(133, 184, 158, 0.2);
+      }
+
+      .manifesto-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 36px;
+        align-items: end;
+      }
+
+      @media (min-width: 1024px) {
+        .manifesto-grid {
+          grid-template-columns: 1.45fr 1fr;
+          gap: 48px;
+        }
+      }
+
+      .manifesto-headline {
+        font-family: var(--font-display);
+        font-size: clamp(2.1rem, 4.4vw, 3.75rem);
+        font-weight: 700;
+        line-height: 1.18;
+        color: var(--dg-50);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .manifesto-line-muted {
+        color: var(--dg-300);
+      }
+
+      .manifesto-side {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .manifesto-cols {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        font-size: 0.875rem;
+        color: var(--dg-200);
+        line-height: 1.8;
+      }
+
+      @media (min-width: 640px) {
+        .manifesto-cols {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .tech-stamp {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 16px 20px;
+        border: 1px solid rgba(133, 184, 158, 0.3);
+        background-color: rgba(20, 54, 38, 0.55);
+      }
+
+      .stamp-info {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .stamp-title {
+        font-family: var(--font-display);
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--dg-150);
+      }
+
+      .stamp-sub {
+        font-size: 0.76rem;
+        color: var(--dg-300);
+        font-family: var(--font-mono);
+      }
+
+      .barcode-svg {
+        width: 112px;
+        height: 40px;
+        flex-shrink: 0;
+      }
+
+      /* ==========================================================================
+         9. STORE LOCATION & INTERACTIVE LIVE MAP (نشانی فروشگاه و موقعیت روی نقشه)
+         ========================================================================== */
+      .location-section {
+        background-color: var(--dg-50);
+        color: var(--dg-900);
+        padding-block: 64px;
+        border-top: 1px solid var(--dg-200);
+      }
+
+      .location-header {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-bottom: 22px;
+        margin-bottom: 28px;
+        border-bottom: 1px solid var(--dg-200);
+      }
+
+      @media (min-width: 768px) {
+        .location-header {
+          flex-direction: row;
+          align-items: flex-end;
+          justify-content: space-between;
+        }
+      }
+
+      .location-kicker {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--dg-500);
+      }
+
+      .location-heading {
+        font-family: var(--font-display);
+        font-size: clamp(1.55rem, 2.8vw, 2.2rem);
+        font-weight: 700;
+        color: var(--dg-900);
+        line-height: 1.25;
+      }
+
+      .location-sub {
+        font-size: 0.85rem;
+        color: var(--dg-500);
+      }
+
+      .location-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      @media (min-width: 1024px) {
+        .location-grid {
+          grid-template-columns: 0.95fr 1.25fr;
+          gap: 28px;
+        }
+      }
+
+      .store-info-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 22px;
+        padding: 26px 24px;
+        background-color: var(--dg-900);
+        color: var(--dg-50);
+        border: 1px solid #173B2B;
+      }
+
+      .store-card-top {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid rgba(220, 235, 227, 0.16);
+      }
+
+      .store-card-tag {
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: var(--dg-300);
+      }
+
+      .store-card-name {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--dg-50);
+      }
+
+      .store-info-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .store-info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .store-info-icon {
+        width: 38px;
+        height: 38px;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #173B2B;
+        border: 1px solid #3D6352;
+        color: var(--dg-150);
+      }
+
+      .store-info-label {
+        font-size: 0.76rem;
+        color: var(--dg-300);
+        margin-bottom: 2px;
+      }
+
+      .store-info-value {
+        font-size: 0.93rem;
+        font-weight: 500;
+        color: var(--dg-50);
+        line-height: 1.7;
+      }
+
+      .store-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(220, 235, 227, 0.16);
+      }
+
+      .store-actions-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      @media (min-width: 520px) {
+        .store-actions-row {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .store-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 44px;
+        padding-inline: 16px;
+        background-color: var(--dg-150);
+        color: var(--dg-900);
+        font-family: var(--font-display);
+        font-size: 0.88rem;
+        font-weight: 700;
+        border: 1px solid var(--dg-150);
+        transition: background-color 160ms var(--ease-out-expo), transform 160ms var(--ease-out-expo);
+      }
+
+      .store-btn-primary:hover {
+        background-color: var(--dg-50);
+        transform: translateY(-1px);
+      }
+
+      .store-btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 42px;
+        padding-inline: 14px;
+        background-color: #173B2B;
+        color: var(--dg-50);
+        border: 1px solid #3D6352;
+        font-size: 0.82rem;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: background-color 160ms var(--ease-out-expo), border-color 160ms var(--ease-out-expo);
+      }
+
+      .store-btn-secondary:hover {
+        background-color: #214e3a;
+        border-color: var(--dg-150);
+      }
+
+      .map-frame-wrap {
+        position: relative;
+        min-height: 320px;
+        background-color: #0F291E;
+        border: 1px solid #3D6352;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      @media (min-width: 1024px) {
+        .map-frame-wrap {
+          min-height: 390px;
+        }
+      }
+
+      .map-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 14px;
+        background-color: #0F291E;
+        border-bottom: 1px solid #3D6352;
+        color: var(--dg-150);
+        font-size: 0.78rem;
+      }
+
+      .map-recenter-btn {
+        padding: 4px 10px;
+        background-color: #173B2B;
+        border: 1px solid #3D6352;
+        color: var(--dg-50);
+        font-size: 0.74rem;
+        font-weight: 600;
+        transition: background-color 150ms var(--ease-out-expo);
+      }
+
+      .map-recenter-btn:hover {
+        background-color: #3D6352;
+      }
+
+      .store-map {
+        width: 100%;
+        flex: 1;
+        min-height: 290px;
+        z-index: 1;
+        background-color: #173B2B;
+      }
+
+      /* Subtle Dollar-Green Editorial Tone on OSM Map Tiles */
+      .store-map .leaflet-tile-pane {
+        filter: sepia(26%) hue-rotate(102deg) saturate(1.22) brightness(0.84) contrast(1.06);
+      }
+
+      .store-map .leaflet-control-zoom a {
+        background-color: #0F291E;
+        color: #F4F9F6;
+        border-color: #3D6352;
+        border-radius: 0;
+      }
+
+      .store-map .leaflet-control-zoom a:hover {
+        background-color: #173B2B;
+        color: #DCEBE3;
+      }
+
+      .store-map .leaflet-control-attribution {
+        background-color: rgba(15, 41, 30, 0.85);
+        color: #DCEBE3;
+        font-size: 10px;
+        direction: ltr;
+      }
+
+      .store-map .leaflet-control-attribution a {
+        color: #85B89E;
+      }
+
+      .store-map .leaflet-popup-content-wrapper,
+      .store-map .leaflet-popup-tip {
+        background-color: #0F291E;
+        color: #F4F9F6;
+        border: 1px solid #3D6352;
+        border-radius: 0;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+      }
+
+      .store-map .leaflet-popup-content {
+        margin: 12px 14px;
+        font-family: var(--font-body);
+        direction: rtl;
+        text-align: right;
+        line-height: 1.65;
+      }
+
+      .store-map .leaflet-popup-close-button {
+        color: #DCEBE3;
+      }
+
+      .noyan-pin-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transform: translate(-50%, -100%);
+      }
+
+      .noyan-pin-label {
+        background-color: #0F291E;
+        color: #F4F9F6;
+        border: 1px solid #DCEBE3;
+        padding: 4px 10px;
+        font-family: var(--font-display);
+        font-size: 0.74rem;
+        font-weight: 700;
+        white-space: nowrap;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+        margin-bottom: 4px;
+      }
+
+      .noyan-pin-dot {
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        background-color: #173B2B;
+        border: 3px solid #DCEBE3;
+        box-shadow: 0 0 0 4px rgba(15, 41, 30, 0.55);
+      }
+
+      .site-footer {
+        background-color: var(--dg-950);
+        color: var(--dg-300);
+        padding-block: 24px;
+        border-top: 1px solid rgba(133, 184, 158, 0.14);
+        font-size: 0.8125rem;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .footer-links a:hover {
+        color: var(--dg-50);
+      }
+
+      /* ==========================================================================
+         9. SLIDE-OVER CART DRAWER & QUICK-VIEW MODAL
+         ========================================================================== */
+      .drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background-color: rgba(9, 28, 20, 0.65);
+        backdrop-filter: blur(4px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 200ms var(--ease-out-expo);
+      }
+
+      .drawer-backdrop.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .cart-drawer {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 70;
+        width: 100%;
+        max-width: 440px;
+        background-color: var(--dg-50);
+        color: var(--dg-900);
+        border-right: 1px solid var(--dg-200);
+        display: flex;
+        flex-direction: column;
+        transform: translateX(-100%);
+        transition: transform 240ms var(--ease-out-expo);
+      }
+
+      .cart-drawer.is-open {
+        transform: translateX(0);
+      }
+
+      .drawer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--dg-200);
+        background-color: var(--dg-100);
+      }
+
+      .drawer-title {
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 700;
+      }
+
+      .shipping-progress-wrap {
+        padding: 12px 24px;
+        background-color: var(--dg-white);
+        border-bottom: 1px solid var(--dg-200);
+        font-size: 0.8rem;
+        color: var(--dg-700);
+      }
+
+      .shipping-bar-track {
+        width: 100%;
+        height: 5px;
+        background-color: var(--dg-150);
+        margin-top: 8px;
+        overflow: hidden;
+      }
+
+      .shipping-bar-fill {
+        height: 100%;
+        background-color: var(--dg-700);
+        transition: width 250ms var(--ease-out-expo);
+      }
+
+      .close-btn {
+        width: 36px;
+        height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--dg-200);
+        background-color: var(--dg-white);
+        color: var(--dg-900);
+        font-size: 1.2rem;
+      }
+
+      .close-btn:hover {
+        border-color: var(--dg-900);
+      }
+
+      .drawer-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .cart-empty {
+        margin: auto;
+        text-align: center;
+        padding: 32px 16px;
+        color: var(--dg-500);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .cart-item {
+        display: grid;
+        grid-template-columns: 74px 1fr;
+        gap: 14px;
+        padding: 12px;
+        background-color: var(--dg-white);
+        border: 1px solid var(--dg-200);
+      }
+
+      .cart-item-thumb {
+        width: 74px;
+        height: 74px;
+        background-color: var(--dg-900);
+        border: 1px solid var(--dg-200);
+        overflow: hidden;
+      }
+
+      .cart-item-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .cart-item-info {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .cart-item-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .cart-item-title {
+        font-family: var(--font-display);
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--dg-900);
+      }
+
+      .cart-item-variant {
+        font-size: 0.76rem;
+        color: var(--dg-500);
+        margin-top: 2px;
+      }
+
+      .remove-item-btn {
+        font-size: 0.76rem;
+        color: var(--dg-500);
+        padding: 2px 6px;
+        border: 1px solid transparent;
+      }
+
+      .remove-item-btn:hover {
+        color: #8b1e1e;
+        border-color: rgba(139, 30, 30, 0.25);
+      }
+
+      .cart-item-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .qty-stepper {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid var(--dg-200);
+        background-color: var(--dg-50);
+      }
+
+      .qty-btn {
+        width: 28px;
+        height: 28px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: var(--dg-900);
+      }
+
+      .qty-btn:hover {
+        background-color: var(--dg-150);
+      }
+
+      .qty-val {
+        min-width: 28px;
+        text-align: center;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+
+      .cart-line-price {
+        font-family: var(--font-display);
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--dg-900);
+      }
+
+      .drawer-footer {
+        padding: 18px 24px 24px;
+        background-color: var(--dg-100);
+        border-top: 1px solid var(--dg-200);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .summary-line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.85rem;
+        color: var(--dg-700);
+      }
+
+      .summary-total {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 10px;
+        border-top: 1px solid var(--dg-200);
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--dg-900);
+      }
+
+      .checkout-form {
+        display: none;
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 10px;
+        border-top: 1px solid var(--dg-200);
+      }
+
+      .checkout-form.is-visible {
+        display: flex;
+      }
+
+      .checkout-input {
+        height: 38px;
+        padding-inline: 12px;
+        border: 1px solid var(--dg-200);
+        background-color: var(--dg-white);
+        font-size: 0.84rem;
+      }
+
+      .order-confirmed {
+        display: none;
+        padding: 16px;
+        background-color: var(--dg-150);
+        border: 1px solid var(--dg-600);
+        color: var(--dg-900);
+        font-size: 0.88rem;
+        line-height: 1.7;
+      }
+
+      .order-confirmed.is-visible {
+        display: block;
+      }
+
+      /* Quick-View Modal */
+      .modal-wrap {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background-color: rgba(9, 28, 20, 0.72);
+        backdrop-filter: blur(4px);
+      }
+
+      .modal-wrap.is-open {
+        display: flex;
+      }
+
+      .modal-card {
+        width: 100%;
+        max-width: 820px;
+        background-color: var(--dg-50);
+        border: 1px solid var(--dg-300);
+        display: grid;
+        grid-template-columns: 1fr;
+        overflow: hidden;
+        max-height: 92vh;
+        overflow-y: auto;
+      }
+
+      @media (min-width: 720px) {
+        .modal-card {
+          grid-template-columns: 1fr 1.15fr;
+        }
+      }
+
+      .modal-media {
+        background-color: var(--dg-900);
+        min-height: 300px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .modal-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .modal-body {
+        padding: 24px 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .size-guide-toggle {
+        font-size: 0.78rem;
+        color: var(--dg-700);
+        text-decoration: underline;
+        margin-right: auto;
+      }
+
+      .size-guide-table {
+        display: none;
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.78rem;
+        background-color: var(--dg-white);
+        border: 1px solid var(--dg-200);
+      }
+
+      .size-guide-table.is-visible {
+        display: table;
+      }
+
+      .size-guide-table th,
+      .size-guide-table td {
+        padding: 6px 10px;
+        border-bottom: 1px solid var(--dg-200);
+        text-align: center;
+      }
+
+      .size-guide-table th {
+        background-color: var(--dg-100);
+        font-weight: 700;
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        z-index: 90;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 18px;
+        background-color: var(--dg-900);
+        color: var(--dg-50);
+        border: 1px solid var(--dg-300);
+        box-shadow: 0 12px 28px rgba(9, 28, 20, 0.35);
+        font-size: 0.875rem;
+        opacity: 0;
+        transform: translateY(12px);
+        pointer-events: none;
+        transition: opacity 180ms var(--ease-out-expo), transform 180ms var(--ease-out-expo);
+      }
+
+      .toast.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .toast-link {
+        color: var(--dg-300);
+        font-weight: 700;
+        text-decoration: underline;
+        white-space: nowrap;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ======================================================================
+         TOP NAVIGATION BAR (بوتیک نویان)
+         ====================================================================== -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#hero" class="brand-mark" aria-label="بوتیک نویان - صفحه اصلی">
+          <span>بوتیک نویان</span>
+        </a>
+
+        <nav class="main-nav" aria-label="دسته‌بندی محصولات">
+          <a href="#collection" class="nav-link is-active" data-nav-cat="همه">همه محصولات</a>
+          <a href="#collection" class="nav-link" data-nav-cat="تیشرت">تیشرت</a>
+          <a href="#collection" class="nav-link" data-nav-cat="هودی">هودی</a>
+          <a href="#collection" class="nav-link" data-nav-cat="دورس">دورس</a>
+          <a href="#collection" class="nav-link" data-nav-cat="سافراش و پافر">سافراش و پافر</a>
+          <a href="#collection" class="nav-link" data-nav-cat="شلوار و کارگو">کارگو</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-action-btn"
+            id="header-search-btn"
+            aria-label="جستجو در محصولات"
+            title="جستجو"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M20 20L16.2 16.2"></path>
+            </svg>
+          </button>
+
+          <button type="button" class="cart-trigger" id="open-cart-btn" aria-label="باز کردن سبد خرید">
+            <span>سبد خرید</span>
+            <span class="cart-count tabular" id="header-cart-count">۰</span>
+          </button>
+
+          <button
+            type="button"
+            class="icon-action-btn mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-label="باز کردن منوی دسته‌بندی"
+            aria-expanded="false"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+        <a href="#collection" class="mobile-nav-link" data-nav-cat="همه">همه محصولات</a>
+        <a href="#collection" class="mobile-nav-link" data-nav-cat="تیشرت">تیشرت</a>
+        <a href="#collection" class="mobile-nav-link" data-nav-cat="هودی">هودی</a>
+        <a href="#collection" class="mobile-nav-link" data-nav-cat="دورس">دورس</a>
+        <a href="#collection" class="mobile-nav-link" data-nav-cat="سافراش و پافر">سافراش و پافر</a>
+        <a href="#collection" class="mobile-nav-link" data-nav-cat="شلوار و کارگو">شلوار و کارگو</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- ====================================================================
+           SECTION 1: TOP HERO SHOWCASE (کالکشن آرتیک ۰۱ · بوتیک نویان)
+           ==================================================================== -->
+      <section id="hero" class="hero-section">
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="container hero-layout">
+          <div class="hero-editorial">
+            <div>
+              <p class="hero-kicker" id="hero-kicker">کاکا امیر خاص پوشا همین جان</p>
+              <h1 class="hero-title" id="hero-title">خاص ترینا همین جان</h1>
+              <p class="hero-subtitle" id="hero-subtitle">
+                منتخب پرفروش‌ترین کاپشن‌های پافر، هودی‌های سنگین، دورس و تیشرت‌های خاص بوتیک نویان با برش مدرن و کیفیت ماندگار.
+              </p>
+            </div>
+
+            <div class="hero-cta-links">
+              <a href="#collection" class="hero-browse-btn">مشاهده کلکسیون جدید</a>
+              <a href="#categories" class="hero-ghost-link">دسته‌بندی محصولات</a>
+            </div>
+          </div>
+
+          <!-- Bestsellers Product Slider (اسلایدر محصولات پرفروش) -->
+          <div class="bestsellers-slider" id="bestsellers-slider" aria-label="اسلایدر محصولات پرفروش">
+            <div class="slider-topbar">
+              <div class="slider-label-wrap">
+                <span class="slider-heading">محصولات پرفروش</span>
+                <span class="slider-counter tabular" id="slider-counter">۱ / ۵</span>
+              </div>
+              <div class="slider-nav-btns">
+                <button type="button" class="slider-arrow-btn" id="slider-prev-btn" aria-label="محصول قبلی">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M9 18l6-6-6-6"></path>
+                  </svg>
+                </button>
+                <button type="button" class="slider-arrow-btn" id="slider-next-btn" aria-label="محصول بعدی">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M15 18l-6-6 6-6"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="slider-stage" id="slider-stage"></div>
+
+            <div class="slider-footer">
+              <div>
+                <div class="slider-item-meta" id="slider-item-meta">سافراش و پافر · NY-101</div>
+                <h2 class="slider-item-title" id="slider-item-title">کاپشن پافر فنی آرتیک ۰۱</h2>
+                <div class="slider-item-price tabular" id="slider-item-price">۸,۴۵۰,۰۰۰ تومان</div>
+              </div>
+
+              <div class="slider-actions-right">
+                <div class="slider-dots" id="slider-dots" role="tablist" aria-label="انتخاب اسلاید پرفروش"></div>
+                <button type="button" class="slider-quick-btn" id="slider-open-btn">مشاهده محصول</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           DEDICATED VISUAL CATEGORY SHOWCASE (دسته‌بندی مجزای محصولات)
+           ==================================================================== -->
+      <section id="categories" class="categories-band" aria-label="دسته‌بندی محصولات بوتیک نویان">
+        <div class="container">
+          <div class="categories-header">
+            <div>
+              <h2 class="categories-heading">دسته‌بندی محصولات نویان</h2>
+              <p class="categories-sub">هر لاین تولیدی با پارچه و گرم‌وزن اختصاصی طراحی شده است؛ دسته مورد نظر را انتخاب کنید.</p>
+            </div>
+            <button type="button" class="category-group-link" data-cat-tab="همه">نمایش همه دسته‌بندی‌ها</button>
+          </div>
+          <div class="categories-grid" id="categories-showcase-grid"></div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 2: NEW COLLECTION / مجموعه جدید (با بخش‌بندی جداگانه)
+           ==================================================================== -->
+      <section id="collection" class="collection-section">
+        <div class="container">
+          <div class="section-top">
+            <div>
+              <h2 class="section-title">مجموعه جدید بوتیک نویان</h2>
+            </div>
+            <div class="section-meta">
+              <span class="tabular" id="catalog-count-label">۱۴ محصول آماده ارسال</span>
+              <span aria-hidden="true">·</span>
+              <span>سافراش، هودی، دورس، تیشرت و کارگو</span>
+              <span aria-hidden="true">·</span>
+              <span>ارسال رایگان بالای ۵ میلیون تومان</span>
+            </div>
+          </div>
+
+          <!-- Filter Tabs & Live Search -->
+          <div class="toolbar">
+            <div class="category-tabs" id="category-tabs" role="tablist" aria-label="فیلتر دسته‌بندی"></div>
+
+            <div class="search-sort-wrap">
+              <div class="search-box">
+                <label for="live-search" class="sr-only">جستجوی زنده محصولات</label>
+                <span class="search-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="M20 20L16.2 16.2"></path>
+                  </svg>
+                </span>
+                <input
+                  type="search"
+                  id="live-search"
+                  class="search-input"
+                  placeholder="جستجو بر اساس نام، دورس، هودی، رنگ یا کد..."
+                  autocomplete="off"
+                />
+                <button
+                  type="button"
+                  id="clear-search-btn"
+                  class="search-clear"
+                  aria-label="پاک کردن جستجو"
+                  title="پاک کردن"
+                >
+                  ×
+                </button>
+              </div>
+
+              <label for="sort-select" class="sr-only">مرتب‌سازی</label>
+              <select id="sort-select" class="sort-select">
+                <option value="newest">مرتب‌سازی: جدیدترین</option>
+                <option value="price-asc">ارزان‌ترین به گران‌ترین</option>
+                <option value="price-desc">گران‌ترین به ارزان‌ترین</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Unified Products Grid (Ordered by Newest) -->
+          <div class="category-sections-stack" id="catalog-container"></div>
+
+          <!-- Empty Search Fallback -->
+          <div class="empty-state" id="empty-state">
+            <p style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 700;">
+              محصولی مطابق جستجو یا فیلتر شما پیدا نشد
+            </p>
+            <p style="font-size: 0.875rem; color: var(--dg-500);">
+              عبارت جستجو را تغییر دهید یا فیلتر دسته‌بندی را به حالت همه بازگردانید.
+            </p>
+            <button type="button" class="btn-primary" id="reset-filters-btn">نمایش همه محصولات</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 3: BOTTOM EDITORIAL / BRAND MANIFESTO BANNER
+           ==================================================================== -->
+      <section id="manifesto" class="manifesto-section">
+        <div class="container manifesto-grid">
+          <h2 class="manifesto-headline">
+            <span>ساخته‌شده برای سرما</span>
+            <span class="manifesto-line-muted">طراحی‌شده برای اوج</span>
+            <span>ماندگار در گذر زمان</span>
+          </h2>
+
+          <div class="manifesto-side">
+            <div class="manifesto-cols">
+              <p>
+                هر قطعه در بوتیک نویان با تمرکز بر ماندگاری بافت و تن‌خور دقیق مهندسی می‌شود؛ از تیشرت‌های نخ‌پنبه ۳۲۰ گرم و دورس‌های سنگین تا هودی‌ها و سافراش‌های ضدآب.
+              </p>
+              <p>
+                پالت سبز دلاری و فرم‌های بی‌زمان این مجموعه، پوشاک استریت‌ویر را از ترندهای کوتاه‌مدت جدا کرده و به یک استاندارد روزمره برای خیابان و اقلیم سرد تبدیل می‌کند.
+              </p>
+            </div>
+
+            <div class="tech-stamp">
+              <div class="stamp-info">
+                <span class="stamp-title">آتلیه پوشاک فنی بوتیک نویان · سری آرتیک</span>
+                <span class="stamp-sub">NOYAN-ATELIER // 480GSM-HEAVY // TEH-01</span>
+              </div>
+              <svg class="barcode-svg" viewBox="0 0 120 42" fill="none" aria-label="شناسه فنی محصول">
+                <rect x="2" y="2" width="3" height="38" fill="#85B89E" />
+                <rect x="8" y="2" width="1.5" height="38" fill="#85B89E" />
+                <rect x="13" y="2" width="4" height="38" fill="#DCEBE3" />
+                <rect x="20" y="2" width="2" height="38" fill="#85B89E" />
+                <rect x="25" y="2" width="1.5" height="38" fill="#85B89E" />
+                <rect x="30" y="2" width="5" height="38" fill="#DCEBE3" />
+                <rect x="38" y="2" width="2" height="38" fill="#85B89E" />
+                <rect x="43" y="2" width="3.5" height="38" fill="#85B89E" />
+                <rect x="50" y="2" width="1.5" height="38" fill="#DCEBE3" />
+                <rect x="55" y="2" width="4.5" height="38" fill="#85B89E" />
+                <rect x="63" y="2" width="2" height="38" fill="#DCEBE3" />
+                <rect x="68" y="2" width="3" height="38" fill="#85B89E" />
+                <rect x="74" y="2" width="1.5" height="38" fill="#85B89E" />
+                <rect x="79" y="2" width="5" height="38" fill="#DCEBE3" />
+                <rect x="87" y="2" width="2" height="38" fill="#85B89E" />
+                <rect x="92" y="2" width="3" height="38" fill="#85B89E" />
+                <rect x="98" y="2" width="1.5" height="38" fill="#DCEBE3" />
+                <rect x="103" y="2" width="4" height="38" fill="#85B89E" />
+                <rect x="110" y="2" width="2" height="38" fill="#85B89E" />
+                <rect x="115" y="2" width="3" height="38" fill="#DCEBE3" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 4: STORE LOCATION & INTERACTIVE LIVE MAP
+           ==================================================================== -->
+      <section id="store-location" class="location-section" aria-label="نشانی فروشگاه و موقعیت روی نقشه">
+        <div class="container">
+          <div class="location-header">
+            <div>
+              <span class="location-kicker">حضور فیزیکی و پرو تخصصی · سبزوار</span>
+              <h2 class="location-heading">نشانی فروشگاه و موقعیت روی نقشه</h2>
+            </div>
+            <p class="location-sub">امکان خرید حضوری، بررسی کیفیت پارچه و تعویض سایز در شعبه مرکزی بوتیک نویان</p>
+          </div>
+
+          <div class="location-grid">
+            <!-- Store Info Card -->
+            <article class="store-info-card">
+              <div>
+                <div class="store-card-top">
+                  <span class="store-card-tag">شعبه مرکزی · Noyan Boutique</span>
+                  <h3 class="store-card-name">بوتیک نویان</h3>
+                </div>
+
+                <div class="store-info-rows" style="margin-top: 20px;">
+                  <div class="store-info-item">
+                    <span class="store-info-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"></path>
+                        <circle cx="12" cy="10" r="2.6"></circle>
+                      </svg>
+                    </span>
+                    <div>
+                      <div class="store-info-label">نشانی دقیق فروشگاه</div>
+                      <p class="store-info-value" id="store-address-text">خراسان رضوی، سبزوار، امیرکبیر ۱۸، بوتیک نویان</p>
+                    </div>
+                  </div>
+
+                  <div class="store-info-item">
+                    <span class="store-info-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path d="M12 7v5l3 2"></path>
+                      </svg>
+                    </span>
+                    <div>
+                      <div class="store-info-label">ساعات کاری فروشگاه</div>
+                      <p class="store-info-value tabular">همه‌روزه از ساعت ۱۰:۰۰ الی ۲۲:۰۰</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="store-actions">
+                <button type="button" class="store-btn-primary" id="copy-address-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="9" y="9" width="11" height="11"></rect>
+                    <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path>
+                  </svg>
+                  <span id="copy-address-label">کپی کردن نشانی</span>
+                </button>
+
+                <div class="store-actions-row">
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=%D8%AE%D8%B1%D8%A7%D8%B3%D8%A7%D9%86+%D8%B1%D8%B6%D9%88%DB%8C+%D8%B3%D8%A8%D8%B2%D9%88%D8%A7%D8%B1+%D8%A7%D9%85%DB%8C%D8%B1%DA%A9%D8%A8%DB%8C%D8%B1+18+%D8%A8%D9%88%D8%AA%DB%8C%DA%A9+%D9%86%D9%88%DB%8C%D8%A7%D9%86"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="store-btn-secondary"
+                  >
+                    مسیریابی در گوگل مپ
+                  </a>
+
+                  <a
+                    href="https://neshan.org/maps/@36.2126,57.6819,17z"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="store-btn-secondary"
+                  >
+                    مسیریابی در نشان / بلد
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Interactive Live Map -->
+            <div class="map-frame-wrap">
+              <div class="map-topbar">
+                <span>نقشه زنده · سبزوار، امیرکبیر ۱۸</span>
+                <button type="button" class="map-recenter-btn" id="recenter-map-btn">مرکز روی فروشگاه</button>
+              </div>
+              <div id="store-map" class="store-map" role="region" aria-label="موقعیت مکانی بوتیک نویان در سبزوار"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© ۱۴۰۵ بوتیک نویان · تمامی حقوق محفوظ است</span>
+        <div class="footer-links">
+          <a href="#hero">بالای صفحه</a>
+          <a href="#collection" data-footer-cat="تیشرت">تیشرت</a>
+          <a href="#collection" data-footer-cat="هودی">هودی</a>
+          <a href="#collection" data-footer-cat="دورس">دورس</a>
+          <a href="#collection" data-footer-cat="سافراش و پافر">سافراش و پافر</a>
+          <a href="#collection" data-footer-cat="شلوار و کارگو">کارگو</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ======================================================================
+         SLIDE-OVER CART DRAWER
+         ====================================================================== -->
+    <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+    <aside
+      class="cart-drawer"
+      id="cart-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cart-drawer-title"
+    >
+      <div class="drawer-header">
+        <div>
+          <h2 class="drawer-title" id="cart-drawer-title">سبد خرید بوتیک نویان</h2>
+          <span style="font-size: 0.78rem; color: var(--dg-500);" id="drawer-item-count" class="tabular">۰ کالا در سبد</span>
+        </div>
+        <button type="button" class="close-btn" id="close-cart-btn" aria-label="بستن سبد خرید">×</button>
+      </div>
+
+      <div class="shipping-progress-wrap" id="shipping-progress-wrap">
+        <span id="shipping-progress-text">ارسال رایگان برای سفارش‌های بالای ۵,۰۰۰,۰۰۰ تومان</span>
+        <div class="shipping-bar-track">
+          <div class="shipping-bar-fill" id="shipping-bar-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="drawer-body" id="cart-items-container"></div>
+
+      <div class="drawer-footer">
+        <div class="summary-line">
+          <span>هزینه ارسال</span>
+          <span id="cart-shipping" class="tabular">رایگان</span>
+        </div>
+        <div class="summary-total">
+          <span>جمع کل سبد خرید</span>
+          <span id="cart-grand-total" class="tabular">۰ تومان</span>
+        </div>
+
+        <form class="checkout-form" id="checkout-form">
+          <input type="text" id="checkout-name" class="checkout-input" placeholder="نام و نام خانوادگی" required />
+          <input type="tel" id="checkout-phone" class="checkout-input" placeholder="شماره تماس (مثلاً ۰۹۱۲۳۴۵۶۷۸۹)" required />
+          <input type="text" id="checkout-address" class="checkout-input" placeholder="شهر و نشانی کامل تحویل" required />
+          <button type="submit" class="btn-primary" style="width: 100%;">ثبت نهایی سفارش</button>
+        </form>
+
+        <div class="order-confirmed" id="order-confirmed"></div>
+
+        <button type="button" class="btn-primary" id="proceed-checkout-btn" style="width: 100%;">
+          تکمیل اطلاعات و ثبت سفارش
+        </button>
+      </div>
+    </aside>
+
+    <!-- ======================================================================
+         QUICK-VIEW PRODUCT MODAL (با راهنمای سایز)
+         ====================================================================== -->
+    <div class="modal-wrap" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card">
+        <div class="modal-media" id="modal-media"></div>
+        <div class="modal-body">
+          <div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+              <span class="card-category" id="modal-category"></span>
+              <button type="button" class="close-btn" id="close-modal-btn" aria-label="بستن جزئیات">×</button>
+            </div>
+            <h3 class="spotlight-title" id="modal-title" style="margin-top: 10px;"></h3>
+            <p class="spotlight-desc" id="modal-desc"></p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="control-row">
+              <span class="control-label" style="color: var(--dg-600);">رنگ: <strong id="modal-color-name"></strong></span>
+              <div class="swatch-group" id="modal-swatches"></div>
+            </div>
+
+            <div class="control-row">
+              <span class="control-label" style="color: var(--dg-600);">سایز</span>
+              <button type="button" class="size-guide-toggle" id="toggle-size-guide">راهنمای سایز (سانتی‌متر)</button>
+              <div class="card-sizes" id="modal-sizes"></div>
+            </div>
+
+            <table class="size-guide-table tabular" id="size-guide-table" aria-label="جدول راهنمای سایز">
+              <thead>
+                <tr>
+                  <th>سایز</th>
+                  <th>عرض سینه</th>
+                  <th>قد لباس</th>
+                  <th>مناسب قد</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>S</td><td>۵۶</td><td>۶۸</td><td>۱۶۵–۱۷۲</td></tr>
+                <tr><td>M</td><td>۵۹</td><td>۷۱</td><td>۱۷۲–۱۷۸</td></tr>
+                <tr><td>L</td><td>۶۲</td><td>۷۴</td><td>۱۷۸–۱۸۵</td></tr>
+                <tr><td>XL</td><td>۶۵</td><td>۷۷</td><td>۱۸۵–۱۹۵</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="spotlight-actions" style="padding-top: 12px; border-top: 1px solid var(--dg-200);">
+            <span class="spotlight-price tabular" id="modal-price"></span>
+            <button type="button" class="btn-primary" id="modal-add-btn">افزودن به سبد</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Non-intrusive Cart Toast -->
+    <div class="toast" id="cart-toast" role="status" aria-live="polite">
+      <span id="toast-message">به سبد خرید اضافه شد</span>
+      <button type="button" class="toast-link" id="toast-open-cart">مشاهده سبد</button>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script>
+      /* ========================================================================
+         1. UTILITY & PERSIAN FORMATTING
+         ======================================================================== */
+      const PERSIAN_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+
+      function toPersianDigits(input) {
+        return String(input).replace(/\d/g, (d) => PERSIAN_DIGITS[Number(d)]);
+      }
+
+      function formatToman(amount) {
+        return toPersianDigits(Number(amount).toLocaleString('en-US')) + ' تومان';
+      }
+
+      /* ========================================================================
+         2. STUDIO IMAGE ASSETS & SEPARATE CATEGORY DEFINITIONS
+         ======================================================================== */
+      const IMG_ASSETS = {
+        puffer: '/src/assets/images/noyan_hero_puffer_1795810100197.jpg',
+        parka: '/src/assets/images/noyan_cat_parka_1795810101141.jpg',
+        hoodie: '/src/assets/images/noyan_cat_hoodie_1795810100725.jpg',
+        dors: '/src/assets/images/noyan_cat_dors_1795810100647.jpg',
+        tshirt: '/src/assets/images/noyan_cat_tshirt_1795810099690.jpg',
+        cargo: '/src/assets/images/noyan_cat_cargo_1795810103167.jpg'
+      };
+
+      const CATEGORY_META = [
+        {
+          id: 'سافراش و پافر',
+          title: 'سافراش و پافر',
+          subtitle: 'کاپشن، بادگیر و عایق سرما',
+          image: IMG_ASSETS.parka
+        },
+        {
+          id: 'هودی',
+          title: 'هودی',
+          subtitle: 'دورس ۴۸۰ گرم باکسی',
+          image: IMG_ASSETS.hoodie
+        },
+        {
+          id: 'دورس',
+          title: 'دورس',
+          subtitle: 'یقه گرد ضخیم شانه‌دار',
+          image: IMG_ASSETS.dors
+        },
+        {
+          id: 'تیشرت',
+          title: 'تیشرت',
+          subtitle: 'نخ‌پنبه ۳۲۰ گرم اورسایز',
+          image: IMG_ASSETS.tshirt
+        },
+        {
+          id: 'شلوار و کارگو',
+          title: 'شلوار و کارگو',
+          subtitle: 'برش واید و جیب فنی',
+          image: IMG_ASSETS.cargo
+        }
+      ];
+
+      const CATEGORIES = ['همه', 'تیشرت', 'هودی', 'دورس', 'سافراش و پافر', 'شلوار و کارگو'];
+
+      /* ========================================================================
+         3. FULL BOUTIQUE PRODUCT CATALOG (بوتیک نویان)
+         ======================================================================== */
+      const PRODUCTS = [
+        // --- سافراش و پافر ---
+        {
+          id: 'puffer-artic-01',
+          sku: 'NY-101',
+          category: 'سافراش و پافر',
+          silhouette: 'puffer',
+          image: IMG_ASSETS.puffer,
+          name: 'کاپشن پافر فنی آرتیک ۰۱',
+          heroTitle: 'خاص ترینا همین جان',
+          kicker: 'کاکا امیر خاص پوشا همین جان',
+          specTag: 'عایق حرارتی تا ۱۵- درجه',
+          fabricNote: 'پارچه نانو ریپ‌استاپ · ضدآب',
+          description:
+            'کاپشن پافر مهندسی‌شده با الیاف فشرده عایق سرما و روکش سه‌لایه مقاوم در برابر باد و رطوبت، طراحی‌شده برای استریت‌ویر روزمره.',
+          price: 8450000,
+          sizes: ['S', 'M', 'L', 'XL'],
+          colors: [
+            { name: 'سبز دلاری', hex: '#1E4D37', accent: '#85B89E', filter: 'none' },
+            { name: 'زغالی مات', hex: '#232826', accent: '#567D6B', filter: 'grayscale(75%) contrast(1.06)' },
+            { name: 'مریم‌گلی تیره', hex: '#3D6352', accent: '#C7DDD2', filter: 'saturate(0.7) brightness(1.06)' }
+          ],
+          featuredHero: true,
+          newestRank: 14
+        },
+        {
+          id: 'anorak-storm-02',
+          sku: 'NY-102',
+          category: 'سافراش و پافر',
+          silhouette: 'windbreaker',
+          image: IMG_ASSETS.parka,
+          name: 'بادگیر ضدآب طوفان ۰۲',
+          heroTitle: 'سری طوفان ۰۲',
+          kicker: 'بوتیک نویان · ضدباران سه‌لایه',
+          specTag: 'ستون آب ۱۰,۰۰۰ میلی‌متر',
+          fabricNote: 'پلی‌آمید تنفس‌پذیر سه‌لایه',
+          description:
+            'بادگیر فنی با کلاه نقاب‌دار، زیپ‌های عایق آب و بندهای تنظیم لبه برای محافظت کامل در باران و بادهای شهری.',
+          price: 5800000,
+          sizes: ['S', 'M', 'L', 'XL'],
+          colors: [
+            { name: 'سبز جنگلی', hex: '#143626', accent: '#85B89E', filter: 'none' },
+            { name: 'زغالی تیره', hex: '#1E2421', accent: '#C7DDD2', filter: 'grayscale(80%)' },
+            { name: 'خاکی سنگی', hex: '#567D6B', accent: '#DCEBE3', filter: 'sepia(25%) saturate(0.8)' }
+          ],
+          featuredHero: true,
+          newestRank: 5
+        },
+        {
+          id: 'safarash-aurora-04',
+          sku: 'NY-104',
+          category: 'سافراش و پافر',
+          silhouette: 'parka',
+          image: IMG_ASSETS.parka,
+          name: 'سافراش اورسایز آرورا',
+          description:
+            'سافراش دوپوشه با برش معماری و سرشانه‌های افتاده، دوخت سه‌لایه ضدنفوذ باد و جیب‌های زیپ‌دار مخفی با یراق‌آلات فلزی مات.',
+          price: 6900000,
+          sizes: ['M', 'L', 'XL'],
+          colors: [
+            { name: 'سبز دلاری', hex: '#173B2B', accent: '#85B89E', filter: 'none' },
+            { name: 'مشکی کربنی', hex: '#1B201E', accent: '#567D6B', filter: 'grayscale(85%) brightness(0.92)' }
+          ],
+          newestRank: 13
+        },
+        {
+          id: 'safarash-montana-05',
+          sku: 'NY-105',
+          category: 'سافراش و پافر',
+          silhouette: 'puffer',
+          image: IMG_ASSETS.puffer,
+          name: 'سافراش سنگین مونتانا',
+          description:
+            'کت عایق‌بندی‌شده با یقه ایستاده بلند، آستر نرم ضدالکتریسیته و دکمه‌های مخفی فشاری برای استایل مینیمال زمستانی.',
+          price: 7400000,
+          sizes: ['S', 'M', 'L', 'XL'],
+          colors: [
+            { name: 'زیتونی تیره', hex: '#2E4A39', accent: '#85B89E', filter: 'hue-rotate(-8deg)' },
+            { name: 'مشکی مات', hex: '#1E2421', accent: '#567D6B', filter: 'grayscale(80%)' }
+          ],
+          newestRank: 4
+        },
+
+        // --- هودی ---
+        {
+          id: 'hoodie-heavy-04',
+          sku: 'NY-201',
+          category: 'هودی',
+          silhouette: 'hoodie',
+          image: IMG_ASSETS.hoodie,
+          name: 'هودی کش‌سنگین باکسی ۴۸۰ گرم',
+          heroTitle: 'هودی سنگین ۰۴',
+          kicker: 'بوتیک نویان · نخ‌پنبه ۴۸۰ گرم',
+          specTag: 'پرزدهی نشده · پیش‌شستشو',
+          fabricNote: '۱۰۰٪ پنبه شانه‌شده ضخیم',
+          description:
+            'هودی باکسی با سرشانه‌های افتاده، کلاه دولایه ایستاده و کش‌باف محکم سرآستین، بدون آب‌رفت و تغییر فرم در شستشو.',
+          price: 3650000,
+          sizes: ['S', 'M', 'L', 'XL'],
+          colors: [
+            { name: 'سبز دلاری', hex: '#1E4D37', accent: '#85B89E', filter: 'none' },
+            { name: 'زغالی', hex: '#262B28', accent: '#85B89E', filter: 'grayscale(85%)' },
+            { name: 'کاج روشن', hex: '#3D6352', accent: '#DCEBE3', filter: 'brightness(1.08) saturate(0.85)' }
+          ],
+          featuredHero: true,
+          newestRank: 12
+        },
+        {
+          id: 'hoodie-zip-tactical',
+          sku: 'NY-202',
+          category: 'هودی',
+          silhouette: 'ziphoodie',
+          image: IMG_ASSETS.hoodie,
+          name: 'هودی زیپ‌دار تاکتیکال نویان',
+          description:
+            'هودی تمام‌زیپ دوطرفه از جنس دورس سنگین ۴۵۰ گرم با جیب‌های مورب مخفی و برش متناسب برای لایه‌بندی زیر سافراش.',
+          price: 3950000,
+          sizes: ['S', 'M', 'L', 'XL'],
+          colors: [
+            { name: 'سبز تیره', hex: '#173B2B', accent: '#85B89E', filter: 'contrast(1.05)' },
+            { name: 'خاکستری سرد', hex: '#4B5952', accent: '#DCEBE3', filter: 'grayscale(75%) brightness(1.06)' }
+          ],
+          newestRank: 8
+        },
+        {
+          id: 'hoodie-crop-raw',
+          sku: 'NY-203',
+          category: 'هودی',
+          silhouette: 'hoodie',
+          image: IMG_ASSETS.hoodie,
+          name: 'هودی کراپ لبه خام',
+          description:
+            'هودی اورسایز با قد کوتاه‌تر و لبه برش لیزری بدون کش پایین، دوخت سه‌سوزنه صنعتی و تن‌خور مدرن خیابانی.',
+          price: 3250000,
+          sizes: ['S', 'M', 'L'],
+          colors: [
+            { name: 'سبز دلاری', hex: '#1E4D37', accent: '#C7DDD2', filter: 'none' },
+            { name: 'زغالی شسته', hex: '#2B302E', accent: '#DCEBE3', filter: 'grayscale(80%) brightness(1.05)' }
+          ],
+          newestRank: 3
+        },
+
+        // --- دورس ---
+        {
+          id: 'dors-boxy-460',
+          sku: 'NY-251',
+          category: 'دورس',
+          silhouette: 'dors',
+          image: IMG_ASSETS.dors,
+          name: 'دورس باکسی یقه گرد ۴۶۰ گرم',
+          description:
+            'دورس سه نخ پنبه لاکرادار با کش‌باف ضخیم یقه و مچ، تن‌خور رها و دوخت صنعتی مقاوم برای استفاده چهارفصل.',
+          price: 2850000,
+          sizes: ['S', 'M', 'L', 'XL'],
+          colors: [
+            { name: 'سبز کاج', hex: '#1E4D37', accent: '#DCEBE3', filter: 'none' },
+            { name: 'خاکستری سنگی', hex: '#525A55', accent: '#C7DDD2', filter: 'grayscale(85%)' },
+            { name: 'زیتونی ملایم', hex: '#3D6352', accent: '#F4F9F6', filter: 'hue-rotate(-14deg) saturate(0.9)' }
+          ],
+          newestRank: 11
+        },
+        {
+          id: 'dors-raglan-vintage',
+          sku: 'NY-252',
+          category: 'دورس',
+          silhouette: 'dors',
+          image: IMG_ASSETS.dors,
+          name: 'دورس آستین رگلان سنگ‌شور',
+          description:
+            'دورس اورسایز با برش آستین رگلان و رنگ‌آمیزی اسیدواش ملایم برای جلوه‌ای مات و کلاسیک در استایل روزمره.',
+          price: 2980000,
+          sizes: ['M', 'L', 'XL'],
+          colors: [
+            { name: 'سبز مه‌آلود', hex: '#2E6F50', accent: '#F4F9F6', filter: 'brightness(1.06) saturate(0.82)' },
+            { name: 'مشکی ذغالی', hex: '#232826', accent: '#85B89E', filter: 'grayscale(90%) brightness(0.9)' }
+          ],
+          newestRank: 2
+        },
+        {
+          id: 'dors-halfzip-tech',
+          sku: 'NY-253',
+          category: 'دورس',
+          silhouette: 'dors',
+          image: IMG_ASSETS.dors,
+          name: 'دورس یقه ایستاده نیم‌زیپ',
+          description:
+            'دورس ضخیم با یقه ایستاده و زیپ فلزی مخفی، مناسب لایه‌بندی روی تیشرت‌های سنگین بوتیک نویان.',
+          price: 3150000,
+          sizes: ['S', 'M', 'L', 'XL'],
+          colors: [
+            { name: 'سبز دلاری', hex: '#143626', accent: '#85B89E', filter: 'none' },
+            { name: 'مریم‌گلی', hex: '#567D6B', accent: '#DCEBE3', filter: 'saturate(0.65) brightness(1.1)' }
+          ],
+          newestRank: 7
+        },
+
+        // --- تیشرت ---
+        {
+          id: 'tee-oversize-320',
+          sku: 'NY-301',
+          category: 'تیشرت',
+          silhouette: 'tee',
+          image: IMG_ASSETS.tshirt,
+          name: 'تیشرت اورسایز نخ‌پنبه ۳۲۰ گرم',
+          description:
+            'تیشرت ضخیم با یقه کش‌باف پهن ۲.۵ سانتی‌متری، سرشانه افتاده و بافت متراکم که فرم خود را در تمام روز حفظ می‌کند.',
+          price: 1480000,
+          sizes: ['S', 'M', 'L', 'XL'],
+          colors: [
+            { name: 'مریم‌گلی دلاری', hex: '#567D6B', accent: '#DCEBE3', filter: 'none' },
+            { name: 'زغالی', hex: '#232826', accent: '#85B89E', filter: 'grayscale(85%) brightness(0.88)' },
+            { name: 'سبز خزه‌ای', hex: '#1E4D37', accent: '#F4F9F6', filter: 'saturate(1.25) brightness(0.88)' }
+          ],
+          newestRank: 10
+        },
+        {
+          id: 'tee-longsleeve-mock',
+          sku: 'NY-302',
+          category: 'تیشرت',
+          silhouette: 'longsleeve',
+          image: IMG_ASSETS.tshirt,
+          name: 'تیشرت لانگ‌اسلیو یقه ایستاده',
+          description:
+            'آستین‌بلند مینیمال با یقه نیمه‌بلند و سرآستین کش‌باف ظریف، ایده‌آل برای پوشیدن زیر هودی یا دورس.',
+          price: 1750000,
+          sizes: ['S', 'M', 'L', 'XL'],
+          colors: [
+            { name: 'سبز کاج', hex: '#143626', accent: '#85B89E', filter: 'brightness(0.86) saturate(1.15)' },
+            { name: 'مریم‌گلی روشن', hex: '#7FA893', accent: '#F4F9F6', filter: 'none' }
+          ],
+          newestRank: 1
+        },
+        {
+          id: 'tee-graphic-silk',
+          sku: 'NY-303',
+          category: 'تیشرت',
+          silhouette: 'graphictee',
+          image: IMG_ASSETS.tshirt,
+          name: 'تیشرت باکسی چاپ سیلک نویان',
+          description:
+            'تیشرت اورسایز با چاپ سیلک مات باکیفیت در پشت و نشان تایپوگرافی نویان روی سینه، مقاوم در برابر شستشو و ترک‌خوردگی.',
+          price: 1620000,
+          sizes: ['S', 'M', 'L', 'XL'],
+          colors: [
+            { name: 'مریم‌گلی کدر', hex: '#567D6B', accent: '#F4F9F6', filter: 'none' },
+            { name: 'مشکی شسته', hex: '#202623', accent: '#85B89E', filter: 'grayscale(90%) brightness(0.85)' }
+          ],
+          newestRank: 6
+        },
+
+        // --- شلوار و کارگو ---
+        {
+          id: 'cargo-wide-tech',
+          sku: 'NY-401',
+          category: 'شلوار و کارگو',
+          silhouette: 'parka',
+          image: IMG_ASSETS.cargo,
+          name: 'شلوار کارگو فنی واید لگ',
+          description:
+            'شلوار کارگو با پارچه کتان نایلون ضدآب، ۶ جیب کاربردی با بندهای تنظیم پایین پاچه و سگک کمری صنعتی.',
+          price: 4200000,
+          sizes: ['M', 'L', 'XL'],
+          colors: [
+            { name: 'سبز جنگلی و زغالی', hex: '#173B2B', accent: '#85B89E', filter: 'none' },
+            { name: 'مشکی تمام', hex: '#1B201E', accent: '#C7DDD2', filter: 'grayscale(85%)' }
+          ],
+          newestRank: 9
+        }
+      ];
+
+      /* ========================================================================
+         4. FALLBACK SVG GARMENT RENDERER (For Offline Resilience)
+         ======================================================================== */
+      let svgUid = 0;
+
+      function renderGarmentSVG(silhouette, hex, accentHex = '#85B89E', isDarkBg = true) {
+        const uid = ++svgUid;
+        const strokeCol = isDarkBg ? 'rgba(244,249,246,0.34)' : 'rgba(15,41,30,0.32)';
+        const seamCol = isDarkBg ? 'rgba(244,249,246,0.22)' : 'rgba(15,41,30,0.2)';
+        const highlight = 'rgba(255,255,255,0.14)';
+        const shadow = 'rgba(0,0,0,0.22)';
+
+        if (silhouette === 'puffer') {
+          return `
+            <svg viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="تصویر کاپشن پافر">
+              <defs>
+                <linearGradient id="g-${silhouette}-${uid}" x1="30" y1="20" x2="230" y2="260" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="${hex}" />
+                  <stop offset="100%" stop-color="#0A1D15" />
+                </linearGradient>
+              </defs>
+              <path d="M92 34C92 20 168 20 168 34L176 58H84L92 34Z" fill="${hex}" stroke="${strokeCol}" stroke-width="2"/>
+              <path d="M72 56L24 106L34 198L64 202L74 128" fill="${hex}" stroke="${strokeCol}" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M188 56L236 106L226 198L196 202L186 128" fill="${hex}" stroke="${strokeCol}" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="64" y="54" width="132" height="196" rx="14" fill="url(#g-${silhouette}-${uid})" stroke="${strokeCol}" stroke-width="2"/>
+              <path d="M66 96H194M66 138H194M66 180H194M66 220H194" stroke="${shadow}" stroke-width="3"/>
+              <line x1="130" y1="54" x2="130" y2="250" stroke="${accentHex}" stroke-width="2" stroke-dasharray="4 3"/>
+            </svg>`;
+        }
+
+        return `
+          <svg viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="تصویر محصول">
+            <path d="M68 58L24 106L40 164L70 120" fill="${hex}" stroke="${strokeCol}" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M192 58L236 106L220 164L190 120" fill="${hex}" stroke="${strokeCol}" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M68 58H192L196 244H64L68 58Z" fill="${hex}" stroke="${strokeCol}" stroke-width="2"/>
+            <path d="M98 58C108 78 152 78 162 58" fill="${shadow}" stroke="${strokeCol}" stroke-width="2.5"/>
+            <rect x="148" y="96" width="22" height="6" fill="${accentHex}" opacity="0.85"/>
+          </svg>`;
+      }
+
+      // Safe image helper with automatic SVG fallback
+      function handleImgError(imgEl, silhouette, hex, accent) {
+        const parent = imgEl.parentElement;
+        if (!parent) return;
+        imgEl.remove();
+        const fallback = document.createElement('div');
+        fallback.style.cssText = 'width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:20px;background:#0F291E;';
+        fallback.innerHTML = renderGarmentSVG(silhouette, hex, accent, true);
+        parent.prepend(fallback);
+      }
+
+      /* ========================================================================
+         5. APPLICATION STATE & PERSISTENCE (Cart)
+         ======================================================================== */
+      const CART_KEY = 'noyan_cart_v1';
+      const FREE_SHIPPING_THRESHOLD = 5000000;
+
+      const state = {
+        bestsellerIndex: 0,
+        activeCategory: 'همه',
+        searchQuery: '',
+        sortBy: 'newest',
+        cardSelections: {},
+        modalProductId: null,
+        modalSize: 'M',
+        modalColorIdx: 0,
+        cart: []
+      };
+
+      PRODUCTS.forEach((p) => {
+        state.cardSelections[p.id] = {
+          size: p.sizes.includes('L') ? 'L' : p.sizes[0],
+          colorIdx: 0
+        };
+      });
+
+      function loadPersistence() {
+        try {
+          const rawCart = localStorage.getItem(CART_KEY);
+          if (rawCart) {
+            const parsed = JSON.parse(rawCart);
+            if (Array.isArray(parsed)) state.cart = parsed;
+          }
+        } catch (err) {
+          // Ignore storage error
+        }
+      }
+
+      function saveCart() {
+        try {
+          localStorage.setItem(CART_KEY, JSON.stringify(state.cart));
+        } catch (err) {}
+      }
+
+      function addToCart(productId, size, colorIdx) {
+        const product = PRODUCTS.find((p) => p.id === productId);
+        if (!product) return;
+        const color = product.colors[colorIdx] || product.colors[0];
+        const key = `${product.id}__${size}__${color.name}`;
+
+        const existing = state.cart.find((item) => item.key === key);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.cart.push({
+            key,
+            productId: product.id,
+            name: product.name,
+            category: product.category,
+            silhouette: product.silhouette,
+            image: product.image,
+            price: product.price,
+            size,
+            colorName: color.name,
+            colorHex: color.hex,
+            accentHex: color.accent,
+            qty: 1
+          });
+        }
+        saveCart();
+        renderCart();
+        showToast(`«${product.name}» (${size}) به سبد اضافه شد`);
+      }
+
+      function updateCartQty(key, delta) {
+        const item = state.cart.find((i) => i.key === key);
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) {
+          state.cart = state.cart.filter((i) => i.key !== key);
+        }
+        saveCart();
+        renderCart();
+      }
+
+      function removeCartItem(key) {
+        state.cart = state.cart.filter((i) => i.key !== key);
+        saveCart();
+        renderCart();
+      }
+
+      /* ========================================================================
+         6. BESTSELLERS SLIDER & CATEGORY SHOWCASE RENDERERS
+         ======================================================================== */
+      const BESTSELLER_IDS = [
+        'puffer-artic-01',
+        'hoodie-heavy-04',
+        'safarash-aurora-04',
+        'dors-boxy-460',
+        'tee-oversize-320'
+      ];
+      const BESTSELLERS = BESTSELLER_IDS.map((id) => PRODUCTS.find((p) => p.id === id)).filter(Boolean);
+
+      function renderBestsellerSlider() {
+        const total = BESTSELLERS.length;
+        const centerIdx = state.bestsellerIndex;
+        const prevIdx = (centerIdx - 1 + total) % total;
+        const nextIdx = (centerIdx + 1) % total;
+
+        const product = BESTSELLERS[centerIdx] || BESTSELLERS[0];
+        if (!product) return;
+
+        document.getElementById('slider-counter').textContent =
+          `${toPersianDigits(centerIdx + 1)} / ${toPersianDigits(total)}`;
+        document.getElementById('slider-item-meta').textContent = `${product.category} · ${product.sku}`;
+        document.getElementById('slider-item-title').textContent = product.name;
+        document.getElementById('slider-item-price').textContent = formatToman(product.price);
+
+        const slides = [
+          { idx: prevIdx, role: 'side', item: BESTSELLERS[prevIdx] },
+          { idx: centerIdx, role: 'center', item: product },
+          { idx: nextIdx, role: 'side', item: BESTSELLERS[nextIdx] }
+        ];
+
+        const stageEl = document.getElementById('slider-stage');
+        stageEl.innerHTML = slides
+          .map(({ idx, role, item }) => {
+            const col = item.colors[0] || { hex: '#1E4D37', accent: '#85B89E', filter: 'none' };
+            const isCenter = role === 'center';
+            return `
+              <button
+                type="button"
+                class="slider-slide-card ${isCenter ? 'is-center' : 'is-side'}"
+                data-slider-pick="${idx}"
+                data-slider-center="${isCenter ? '1' : '0'}"
+                aria-label="${isCenter ? `مشاهده ${item.name}` : `انتخاب ${item.name}`}"
+                title="${item.name}"
+              >
+                <img
+                  src="${item.image}"
+                  alt="${item.name}"
+                  style="filter: ${col.filter || 'none'};"
+                  referrerpolicy="no-referrer"
+                />
+                <span class="slider-slide-scrim" aria-hidden="true"></span>
+              </button>`;
+          })
+          .join('');
+
+        stageEl.querySelectorAll('img').forEach((imgEl, i) => {
+          const slideItem = slides[i].item;
+          const col = slideItem.colors[0] || { hex: '#1E4D37', accent: '#85B89E' };
+          imgEl.onerror = () => handleImgError(imgEl, slideItem.silhouette, col.hex, col.accent);
+        });
+
+        document.getElementById('slider-dots').innerHTML = BESTSELLERS.map(
+          (item, idx) => `
+          <button
+            type="button"
+            class="slider-dot ${idx === centerIdx ? 'is-active' : ''}"
+            data-slider-dot="${idx}"
+            aria-label="اسلاید ${toPersianDigits(idx + 1)}: ${item.name}"
+          ></button>`
+        ).join('');
+      }
+
+      function renderCategoriesShowcase() {
+        const gridEl = document.getElementById('categories-showcase-grid');
+        gridEl.innerHTML = CATEGORY_META.map((cat) => {
+          const count = PRODUCTS.filter((p) => p.category === cat.id).length;
+          const isSelected = state.activeCategory === cat.id;
+          return `
+            <button
+              type="button"
+              class="cat-card ${isSelected ? 'is-selected' : ''}"
+              data-showcase-cat="${cat.id}"
+            >
+              <div class="cat-card-media">
+                <img src="${cat.image}" alt="${cat.title}" referrerpolicy="no-referrer" />
+              </div>
+              <div class="cat-card-body">
+                <div>
+                  <div class="cat-card-name">${cat.title}</div>
+                  <div class="cat-card-spec">${cat.subtitle}</div>
+                </div>
+                <span class="cat-card-count tabular">${toPersianDigits(count)} مدل</span>
+              </div>
+            </button>`;
+        }).join('');
+      }
+
+      function renderCategoryTabs() {
+        const tabsEl = document.getElementById('category-tabs');
+        tabsEl.innerHTML = CATEGORIES.map((cat) => {
+          const count =
+            cat === 'همه' ? PRODUCTS.length : PRODUCTS.filter((p) => p.category === cat).length;
+          return `
+              <button
+                type="button"
+                role="tab"
+                aria-selected="${state.activeCategory === cat}"
+                class="cat-tab ${state.activeCategory === cat ? 'is-active' : ''}"
+                data-cat-tab="${cat}"
+              >
+                <span>${cat}</span>
+                <span class="cat-tab-count tabular">(${toPersianDigits(count)})</span>
+              </button>`;
+        }).join('');
+
+        document.querySelectorAll('.nav-link[data-nav-cat]').forEach((link) => {
+          link.classList.toggle('is-active', link.getAttribute('data-nav-cat') === state.activeCategory);
+        });
+      }
+
+      /* ========================================================================
+         7. UNIFIED CATALOG GRID RENDERER (Ordered by Newest)
+         ======================================================================== */
+      function renderProductCardHTML(p) {
+        const sel = state.cardSelections[p.id];
+        const activeColor = p.colors[sel.colorIdx] || p.colors[0];
+
+        return `
+          <article class="product-card" data-product-id="${p.id}">
+            <div class="card-media" data-open-modal="${p.id}" tabindex="0" role="button" aria-label="مشاهده جزئیات ${p.name}">
+              <img
+                src="${p.image}"
+                alt="${p.name}"
+                style="filter: ${activeColor.filter || 'none'};"
+                referrerpolicy="no-referrer"
+              />
+              <span class="card-quick-view">مشاهده سریع و راهنمای سایز</span>
+            </div>
+
+            <div class="card-body">
+              <div>
+                <div class="card-meta-row">
+                  <span class="card-category">${p.category} · <span class="tabular">${p.sku}</span></span>
+                  <div class="card-dots">
+                    ${p.colors
+                      .map(
+                        (c, idx) => `
+                        <button
+                          type="button"
+                          class="card-dot ${sel.colorIdx === idx ? 'is-active' : ''}"
+                          style="background-color: ${c.hex};"
+                          data-card-color="${p.id}:${idx}"
+                          aria-label="رنگ ${c.name}"
+                          title="${c.name}"
+                        ></button>`
+                      )
+                      .join('')}
+                  </div>
+                </div>
+                <h3 class="card-title" data-open-modal="${p.id}">${p.name}</h3>
+              </div>
+
+              <div class="card-sizes" aria-label="انتخاب سایز">
+                ${p.sizes
+                  .map(
+                    (sz) => `
+                    <button
+                      type="button"
+                      class="mini-size ${sel.size === sz ? 'is-active' : ''}"
+                      data-card-size="${p.id}:${sz}"
+                    >${sz}</button>`
+                  )
+                  .join('')}
+              </div>
+
+              <div class="card-footer">
+                <span class="card-price tabular">${formatToman(p.price)}</span>
+                <button type="button" class="card-add-btn" data-add-card="${p.id}">
+                  افزودن به سبد
+                </button>
+              </div>
+            </div>
+          </article>`;
+      }
+
+      function getFilteredProducts() {
+        const query = state.searchQuery.trim().toLowerCase();
+
+        let list = PRODUCTS.filter((p) => {
+          const catMatch = state.activeCategory === 'همه' || state.activeCategory === p.category;
+          if (!catMatch) return false;
+          if (!query) return true;
+          return (
+            p.name.toLowerCase().includes(query) ||
+            p.category.toLowerCase().includes(query) ||
+            p.sku.toLowerCase().includes(query) ||
+            p.description.toLowerCase().includes(query) ||
+            p.colors.some((c) => c.name.toLowerCase().includes(query))
+          );
+        });
+
+        if (state.sortBy === 'price-asc') {
+          list = [...list].sort((a, b) => a.price - b.price);
+        } else if (state.sortBy === 'price-desc') {
+          list = [...list].sort((a, b) => b.price - a.price);
+        } else {
+          list = [...list].sort((a, b) => (b.newestRank || 0) - (a.newestRank || 0));
+        }
+
+        return list;
+      }
+
+      function renderCatalog() {
+        const container = document.getElementById('catalog-container');
+        const emptyEl = document.getElementById('empty-state');
+        const countLabel = document.getElementById('catalog-count-label');
+
+        const filtered = getFilteredProducts();
+        countLabel.textContent = `${toPersianDigits(filtered.length)} محصول نمایش داده می‌شود`;
+
+        if (filtered.length === 0) {
+          container.innerHTML = '';
+          emptyEl.classList.add('is-visible');
+          return;
+        }
+
+        emptyEl.classList.remove('is-visible');
+
+        container.innerHTML = `
+          <div class="products-grid">
+            ${filtered.map(renderProductCardHTML).join('')}
+          </div>`;
+      }
+
+      /* ========================================================================
+         8. CART DRAWER RENDERING & LIVE TOTAL + SHIPPING PROGRESS BAR
+         ======================================================================== */
+      function renderCart() {
+        const container = document.getElementById('cart-items-container');
+        const headerCount = document.getElementById('header-cart-count');
+        const drawerCount = document.getElementById('drawer-item-count');
+        const shippingEl = document.getElementById('cart-shipping');
+        const totalEl = document.getElementById('cart-grand-total');
+        const checkoutBtn = document.getElementById('proceed-checkout-btn');
+        const progressText = document.getElementById('shipping-progress-text');
+        const progressFill = document.getElementById('shipping-bar-fill');
+
+        const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+        const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        const shippingCost = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : 120000;
+        const grandTotal = subtotal + shippingCost;
+
+        headerCount.textContent = toPersianDigits(totalQty);
+        drawerCount.textContent = `${toPersianDigits(totalQty)} کالا در سبد`;
+        shippingEl.textContent =
+          subtotal === 0 ? '—' : shippingCost === 0 ? 'رایگان' : formatToman(shippingCost);
+        totalEl.textContent = formatToman(grandTotal);
+
+        const pct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+        progressFill.style.width = `${pct}%`;
+        if (subtotal === 0) {
+          progressText.textContent = 'ارسال رایگان برای سفارش‌های بالای ۵,۰۰۰,۰۰۰ تومان';
+        } else if (subtotal >= FREE_SHIPPING_THRESHOLD) {
+          progressText.textContent = 'ارسال رایگان برای این سفارش فعال شد';
+        } else {
+          const remaining = FREE_SHIPPING_THRESHOLD - subtotal;
+          progressText.textContent = `${formatToman(remaining)} تا فعال‌سازی ارسال رایگان باقی مانده است`;
+        }
+
+        if (state.cart.length === 0) {
+          checkoutBtn.disabled = true;
+          checkoutBtn.style.opacity = '0.5';
+          document.getElementById('checkout-form').classList.remove('is-visible');
+          container.innerHTML = `
+            <div class="cart-empty">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M6 7h12l1 13H5L6 7z"></path>
+                <path d="M9 7a3 3 0 0 1 6 0"></path>
+              </svg>
+              <p style="font-weight: 700; color: var(--dg-900);">سبد خرید شما خالی است</p>
+              <p style="font-size: 0.84rem;">برای شروع، یکی از مدل‌های تیشرت، هودی، دورس یا سافراش بوتیک نویان را انتخاب کنید.</p>
+            </div>`;
+          return;
+        }
+
+        checkoutBtn.disabled = false;
+        checkoutBtn.style.opacity = '1';
+
+        container.innerHTML = state.cart
+          .map(
+            (item) => `
+            <div class="cart-item">
+              <div class="cart-item-thumb">
+                <img src="${item.image}" alt="${item.name}" referrerpolicy="no-referrer" />
+              </div>
+              <div class="cart-item-info">
+                <div class="cart-item-top">
+                  <div>
+                    <div class="cart-item-title">${item.name}</div>
+                    <div class="cart-item-variant">${item.category} · رنگ ${item.colorName} · سایز ${item.size}</div>
+                  </div>
+                  <button type="button" class="remove-item-btn" data-remove-key="${item.key}" aria-label="حذف ${item.name}">
+                    حذف
+                  </button>
+                </div>
+
+                <div class="cart-item-bottom">
+                  <div class="qty-stepper">
+                    <button type="button" class="qty-btn" data-qty-delta="${item.key}:1" aria-label="افزایش تعداد">+</button>
+                    <span class="qty-val tabular">${toPersianDigits(item.qty)}</span>
+                    <button type="button" class="qty-btn" data-qty-delta="${item.key}:-1" aria-label="کاهش تعداد">−</button>
+                  </div>
+                  <span class="cart-line-price tabular">${formatToman(item.price * item.qty)}</span>
+                </div>
+              </div>
+            </div>`
+          )
+          .join('');
+      }
+
+      /* ========================================================================
+         9. MODAL, DRAWER, TOAST & EVENT HANDLERS
+         ======================================================================== */
+      let toastTimer = null;
+
+      function showToast(msg, showCartLink = true) {
+        const toast = document.getElementById('cart-toast');
+        document.getElementById('toast-message').textContent = msg;
+        const cartLinkBtn = document.getElementById('toast-open-cart');
+        if (cartLinkBtn) {
+          cartLinkBtn.style.display = showCartLink ? 'inline-block' : 'none';
+        }
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('is-visible');
+        }, 3200);
+      }
+
+      function openCartDrawer() {
+        document.getElementById('order-confirmed').classList.remove('is-visible');
+        document.getElementById('drawer-backdrop').classList.add('is-open');
+        document.getElementById('cart-drawer').classList.add('is-open');
+        document.getElementById('close-cart-btn').focus();
+      }
+
+      function closeCartDrawer() {
+        document.getElementById('drawer-backdrop').classList.remove('is-open');
+        document.getElementById('cart-drawer').classList.remove('is-open');
+      }
+
+      function openProductModal(productId) {
+        const p = PRODUCTS.find((item) => item.id === productId);
+        if (!p) return;
+        const sel = state.cardSelections[p.id];
+        state.modalProductId = p.id;
+        state.modalSize = sel.size;
+        state.modalColorIdx = sel.colorIdx;
+        document.getElementById('size-guide-table').classList.remove('is-visible');
+        renderProductModal();
+        document.getElementById('product-modal').classList.add('is-open');
+      }
+
+      function renderProductModal() {
+        const p = PRODUCTS.find((item) => item.id === state.modalProductId);
+        if (!p) return;
+        const activeColor = p.colors[state.modalColorIdx] || p.colors[0];
+
+        document.getElementById('modal-category').textContent = `${p.category} · ${p.sku}`;
+        document.getElementById('modal-title').textContent = p.name;
+        document.getElementById('modal-desc').textContent = p.description;
+        document.getElementById('modal-color-name').textContent = activeColor.name;
+        document.getElementById('modal-price').textContent = formatToman(p.price);
+
+        document.getElementById('modal-media').innerHTML = `
+          <img
+            src="${p.image}"
+            alt="${p.name}"
+            style="filter: ${activeColor.filter || 'none'};"
+            referrerpolicy="no-referrer"
+          />`;
+
+        document.getElementById('modal-swatches').innerHTML = p.colors
+          .map(
+            (c, idx) => `
+            <button
+              type="button"
+              class="swatch-btn ${state.modalColorIdx === idx ? 'is-selected' : ''}"
+              style="background-color: ${c.hex};"
+              data-modal-color="${idx}"
+              aria-label="${c.name}"
+            ></button>`
+          )
+          .join('');
+
+        document.getElementById('modal-sizes').innerHTML = p.sizes
+          .map(
+            (sz) => `
+            <button
+              type="button"
+              class="mini-size ${state.modalSize === sz ? 'is-active' : ''}"
+              data-modal-size="${sz}"
+            >${sz}</button>`
+          )
+          .join('');
+      }
+
+      function closeProductModal() {
+        document.getElementById('product-modal').classList.remove('is-open');
+      }
+
+      function applyCategorySelection(catName, shouldScroll = false) {
+        state.activeCategory = catName;
+        renderCategoriesShowcase();
+        renderCategoryTabs();
+        renderCatalog();
+        if (shouldScroll) {
+          document.getElementById('collection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function bindEvents() {
+        document.addEventListener('click', (e) => {
+          const target = e.target;
+
+          // Bestsellers slider dot or 3-up slide card click
+          const sliderDot = target.closest('[data-slider-dot]');
+          if (sliderDot) {
+            state.bestsellerIndex = Number(sliderDot.getAttribute('data-slider-dot'));
+            renderBestsellerSlider();
+            return;
+          }
+
+          const sliderPick = target.closest('[data-slider-pick]');
+          if (sliderPick) {
+            const pickedIdx = Number(sliderPick.getAttribute('data-slider-pick'));
+            const isCenter = sliderPick.getAttribute('data-slider-center') === '1';
+            if (isCenter) {
+              const active = BESTSELLERS[pickedIdx];
+              if (active) openProductModal(active.id);
+            } else {
+              state.bestsellerIndex = pickedIdx;
+              renderBestsellerSlider();
+            }
+            return;
+          }
+
+          // Dedicated Category Showcase Card
+          const showcaseCat = target.closest('[data-showcase-cat]');
+          if (showcaseCat) {
+            applyCategorySelection(showcaseCat.getAttribute('data-showcase-cat'), true);
+            return;
+          }
+
+          // Category tabs, top nav links, footer links
+          const catTrigger =
+            target.closest('[data-cat-tab]') ||
+            target.closest('[data-nav-cat]') ||
+            target.closest('[data-footer-cat]');
+          if (catTrigger) {
+            const chosen =
+              catTrigger.getAttribute('data-cat-tab') ||
+              catTrigger.getAttribute('data-nav-cat') ||
+              catTrigger.getAttribute('data-footer-cat');
+            document.getElementById('mobile-nav-drawer').classList.remove('is-open');
+            applyCategorySelection(chosen, false);
+            return;
+          }
+
+          // Card controls
+          const cardColorBtn = target.closest('[data-card-color]');
+          if (cardColorBtn) {
+            const [id, idx] = cardColorBtn.getAttribute('data-card-color').split(':');
+            state.cardSelections[id].colorIdx = Number(idx);
+            renderCatalog();
+            return;
+          }
+
+          const cardSizeBtn = target.closest('[data-card-size]');
+          if (cardSizeBtn) {
+            const [id, sz] = cardSizeBtn.getAttribute('data-card-size').split(':');
+            state.cardSelections[id].size = sz;
+            renderCatalog();
+            return;
+          }
+
+          const addCardBtn = target.closest('[data-add-card]');
+          if (addCardBtn) {
+            const id = addCardBtn.getAttribute('data-add-card');
+            const sel = state.cardSelections[id];
+            addToCart(id, sel.size, sel.colorIdx);
+            return;
+          }
+
+          const openModalTrigger = target.closest('[data-open-modal]');
+          if (openModalTrigger) {
+            openProductModal(openModalTrigger.getAttribute('data-open-modal'));
+            return;
+          }
+
+          const modalColorBtn = target.closest('[data-modal-color]');
+          if (modalColorBtn) {
+            state.modalColorIdx = Number(modalColorBtn.getAttribute('data-modal-color'));
+            renderProductModal();
+            return;
+          }
+
+          const modalSizeBtn = target.closest('[data-modal-size]');
+          if (modalSizeBtn) {
+            state.modalSize = modalSizeBtn.getAttribute('data-modal-size');
+            renderProductModal();
+            return;
+          }
+
+          const qtyBtn = target.closest('[data-qty-delta]');
+          if (qtyBtn) {
+            const [key, delta] = qtyBtn.getAttribute('data-qty-delta').split(':');
+            updateCartQty(key, Number(delta));
+            return;
+          }
+
+          const removeBtn = target.closest('[data-remove-key]');
+          if (removeBtn) {
+            removeCartItem(removeBtn.getAttribute('data-remove-key'));
+          }
+        });
+
+        // Mobile nav toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+        mobileMenuBtn.addEventListener('click', () => {
+          const isOpen = mobileNavDrawer.classList.toggle('is-open');
+          mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        // Bestsellers Slider Prev / Next / Open
+        document.getElementById('slider-prev-btn').addEventListener('click', () => {
+          state.bestsellerIndex = (state.bestsellerIndex - 1 + BESTSELLERS.length) % BESTSELLERS.length;
+          renderBestsellerSlider();
+        });
+
+        document.getElementById('slider-next-btn').addEventListener('click', () => {
+          state.bestsellerIndex = (state.bestsellerIndex + 1) % BESTSELLERS.length;
+          renderBestsellerSlider();
+        });
+
+        document.getElementById('slider-open-btn').addEventListener('click', () => {
+          const active = BESTSELLERS[state.bestsellerIndex];
+          if (active) openProductModal(active.id);
+        });
+
+        // Modal Size Guide Toggle & Add
+        document.getElementById('toggle-size-guide').addEventListener('click', () => {
+          document.getElementById('size-guide-table').classList.toggle('is-visible');
+        });
+
+        document.getElementById('modal-add-btn').addEventListener('click', () => {
+          if (state.modalProductId) {
+            addToCart(state.modalProductId, state.modalSize, state.modalColorIdx);
+            closeProductModal();
+          }
+        });
+
+        // Keyboard accessibility for quick-view
+        document.addEventListener('keydown', (e) => {
+          if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.card-media[data-open-modal]')) {
+            e.preventDefault();
+            openProductModal(e.target.getAttribute('data-open-modal'));
+          }
+          if (e.key === 'Escape') {
+            closeCartDrawer();
+            closeProductModal();
+          }
+        });
+
+        // Header search trigger
+        document.getElementById('header-search-btn').addEventListener('click', () => {
+          const searchInput = document.getElementById('live-search');
+          searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => searchInput.focus(), 250);
+        });
+
+        // Live search
+        const searchInput = document.getElementById('live-search');
+        const clearSearchBtn = document.getElementById('clear-search-btn');
+
+        searchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          clearSearchBtn.classList.toggle('is-visible', state.searchQuery.length > 0);
+          renderCatalog();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+          state.searchQuery = '';
+          searchInput.value = '';
+          clearSearchBtn.classList.remove('is-visible');
+          renderCatalog();
+          searchInput.focus();
+        });
+
+        // Sort selector
+        document.getElementById('sort-select').addEventListener('change', (e) => {
+          state.sortBy = e.target.value;
+          renderCatalog();
+        });
+
+        // Empty state reset
+        document.getElementById('reset-filters-btn').addEventListener('click', () => {
+          state.activeCategory = 'همه';
+          state.searchQuery = '';
+          searchInput.value = '';
+          clearSearchBtn.classList.remove('is-visible');
+          renderCategoriesShowcase();
+          renderCategoryTabs();
+          renderCatalog();
+        });
+
+        // Drawer & Modal open/close
+        document.getElementById('open-cart-btn').addEventListener('click', openCartDrawer);
+        document.getElementById('toast-open-cart').addEventListener('click', openCartDrawer);
+        document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
+        document.getElementById('drawer-backdrop').addEventListener('click', closeCartDrawer);
+        document.getElementById('close-modal-btn').addEventListener('click', closeProductModal);
+        document.getElementById('product-modal').addEventListener('click', (e) => {
+          if (e.target.id === 'product-modal') closeProductModal();
+        });
+
+        // Checkout inside Cart Drawer
+        const proceedBtn = document.getElementById('proceed-checkout-btn');
+        const checkoutForm = document.getElementById('checkout-form');
+        const confirmedBox = document.getElementById('order-confirmed');
+
+        proceedBtn.addEventListener('click', () => {
+          if (state.cart.length === 0) return;
+          checkoutForm.classList.toggle('is-visible');
+          if (checkoutForm.classList.contains('is-visible')) {
+            document.getElementById('checkout-name').focus();
+          }
+        });
+
+        checkoutForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const customerName = document.getElementById('checkout-name').value.trim();
+          const trackingCode = 'NY-' + Math.floor(10000 + Math.random() * 89999);
+          const totalText = document.getElementById('cart-grand-total').textContent;
+
+          state.cart = [];
+          saveCart();
+          renderCart();
+
+          checkoutForm.reset();
+          checkoutForm.classList.remove('is-visible');
+          confirmedBox.innerHTML = `
+            <strong>سفارش شما در بوتیک نویان ثبت شد</strong><br />
+            ${customerName} عزیز، سفارش شما با کد پیگیری <span class="tabular">${toPersianDigits(trackingCode)}</span> به مبلغ <strong>${totalText}</strong> در صف ارسال قرار گرفت.
+          `;
+          confirmedBox.classList.add('is-visible');
+        });
+      }
+
+      /* ========================================================================
+         10. STORE LOCATION LIVE MAP (LEAFLET + OSM) & ADDRESS COPY
+         ======================================================================== */
+      function initStoreMap() {
+        const STORE_COORDS = [36.2126, 57.6819];
+        const STORE_ADDRESS = 'خراسان رضوی، سبزوار، امیرکبیر ۱۸، بوتیک نویان';
+        const copyBtn = document.getElementById('copy-address-btn');
+        const copyLabel = document.getElementById('copy-address-label');
+        const recenterBtn = document.getElementById('recenter-map-btn');
+        const mapEl = document.getElementById('store-map');
+
+        if (copyBtn) {
+          copyBtn.addEventListener('click', async () => {
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(STORE_ADDRESS);
+              } else {
+                const temp = document.createElement('textarea');
+                temp.value = STORE_ADDRESS;
+                temp.setAttribute('readonly', '');
+                temp.style.position = 'fixed';
+                temp.style.opacity = '0';
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+              }
+              if (copyLabel) {
+                copyLabel.textContent = 'نشانی کپی شد';
+                setTimeout(() => {
+                  copyLabel.textContent = 'کپی کردن نشانی';
+                }, 2200);
+              }
+              showToast('نشانی بوتیک نویان در حافظه کپی شد', false);
+            } catch (err) {
+              showToast('امکان کپی خودکار نبود؛ نشانی را به صورت دستی کپی کنید', false);
+            }
+          });
+        }
+
+        if (!mapEl || typeof L === 'undefined') {
+          if (mapEl) {
+            mapEl.innerHTML =
+              '<div style="height:100%;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:#DCEBE3;font-size:0.88rem;">نقشه زنده در دسترس نیست. می‌توانید از دکمه‌های مسیریابی گوگل مپ یا نشان استفاده کنید.</div>';
+          }
+          return;
+        }
+
+        const map = L.map('store-map', {
+          center: STORE_COORDS,
+          zoom: 16,
+          scrollWheelZoom: false
+        });
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; OpenStreetMap'
+        }).addTo(map);
+
+        const pinIcon = L.divIcon({
+          className: '',
+          html: `
+            <div class="noyan-pin-wrap">
+              <div class="noyan-pin-label">بوتیک نویان - امیرکبیر ۱۸</div>
+              <div class="noyan-pin-dot"></div>
+            </div>`,
+          iconSize: [0, 0],
+          iconAnchor: [0, 0],
+          popupAnchor: [0, -34]
+        });
+
+        const marker = L.marker(STORE_COORDS, {
+          icon: pinIcon,
+          draggable: true
+        }).addTo(map);
+
+        marker.bindPopup(`
+          <div style="min-width:190px;">
+            <strong style="font-family:var(--font-display);font-size:0.95rem;color:#DCEBE3;">بوتیک نویان</strong><br />
+            <span style="font-size:0.8rem;color:#F4F9F6;">${STORE_ADDRESS}</span><br />
+            <span style="font-size:0.75rem;color:#85B89E;">همه‌روزه از ساعت ۱۰:۰۰ الی ۲۲:۰۰</span>
+          </div>
+        `);
+
+        if (recenterBtn) {
+          recenterBtn.addEventListener('click', () => {
+            marker.setLatLng(STORE_COORDS);
+            map.setView(STORE_COORDS, 16, { animate: true });
+            marker.openPopup();
+          });
+        }
+      }
+
+      // Boot application
+      loadPersistence();
+      renderBestsellerSlider();
+      renderCategoriesShowcase();
+      renderCategoryTabs();
+      renderCatalog();
+      renderCart();
+      bindEvents();
+      initStoreMap();
+    </script>
+  </body>
+</html>
